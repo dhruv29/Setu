@@ -4,345 +4,589 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setu AI risk crosswalk</title>
-<meta name="claude:search" content="Setu is an interactive crosswalk of the MIT AI Risk Repository's 24 risk subdomains to the EU AI Act, NIST AI RMF, ISO/IEC 42001, NIST AI 600-1, OWASP LLM and Agentic Top 10, OWASP ML Top 10 and MITRE ATLAS. Explore a metro-map style coverage diagram, open each risk to see its controls, framework items and MIT mitigations, browse 93 technical controls and search 2,206 mitigations. Also called an AI governance framework mapping, AI risk taxonomy explorer or controls matrix.">
+<meta name="claude:search" content="Setu is an AI risk and compliance crosswalk that traces MIT's 24 AI risk areas through 13 control families to nine frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP and MITRE ATLAS. It opens on an interactive flow diagram, with a coverage heatmap, clause-to-clause lookup, gap finder, search, and printable one-page risk summaries. Also called an AI governance controls matrix or regulatory mapping tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#5b6170,#a3a9b6);--line:light-dark(#e4e6ea,#262b35);--soft:light-dark(#f5f6f8,#161a22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--mag:#d6127e;--teal:#0097a7;--blk:light-dark(#111111,#f2f2f2);--gray:light-dark(#8a8f99,#8a8f99)}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11141a);--ink:light-dark(#1d2433,#e8ebf0);--mut:light-dark(#5a6375,#9ba3b1);--line:light-dark(#dfe3ea,#283040);--panel:light-dark(#f3f5f8,#181d26);--flow:light-dark(rgba(29,36,51,.10),rgba(232,235,240,.10));--flowhi:light-dark(rgba(29,36,51,.55),rgba(232,235,240,.6));
+--eu:light-dark(#257de0,#338ced);--nist:light-dark(#f47230,#e76624);--iso:light-dark(#00b894,#00a888);--owasp:light-dark(#f2a600,#d28e05);--mitre:light-dark(#ee7fac,#e24d8b);
+--q0:light-dark(#f3f5f8,#181d26);--q1:light-dark(#cce3fd,#16305a);--q2:light-dark(#9dc8f7,#1b4a8c);--q3:light-dark(#6aabf1,#1f5fb4);--q4:light-dark(#338ced,#2a75d6);--q5:light-dark(#2370cd,#4d93ea);--q6:light-dark(#1757ac,#7db2f3);--q7:light-dark(#0e3d7e,#b6d5f8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
-a{color:inherit}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;letter-spacing:0}
+a{color:inherit;text-underline-offset:3px}
+p{margin:0}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
 .mut{color:var(--mut)}
 .scroll{overflow-x:auto}
 button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--eu);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--ink)}
-header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{display:inline-block;width:22px;height:22px;border-radius:50%;border:5px solid var(--red);background:var(--bg)}
-nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
-nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
-nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+header{z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){header{position:sticky;top:0}}
+.hd{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:10px max(4vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.brand span{font-size:14px;color:var(--mut)}
+.srch{position:relative;flex:1 1 220px;max-width:420px}
+.srch input{width:100%;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px;font-size:16px}
+.srch ul{position:absolute;left:0;right:0;top:48px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-height:60vh;overflow:auto;display:none}
+.srch ul.on{display:block}
+.srch li a{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:8px;text-decoration:none}
+.srch li a:hover,.srch li a.act{background:var(--panel)}
+.srch li small{color:var(--mut);font-size:13px}
+nav{display:flex;gap:2px;overflow-x:auto;width:100%;order:3;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(min-width:1100px){nav{width:auto;order:0;margin-left:auto}}
+nav a{flex:none;text-decoration:none;font-weight:500;padding:10px 12px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:var(--ink);font-weight:700}
 </style>
-<header><div class="wrap">
-<a class="logo" href="#map"><i></i>Setu <span style="font-weight:600;color:var(--mut);font-size:15px">AI risk crosswalk</span></a>
-<nav id="nav">
-<a href="#map">Map</a><a href="#frameworks">Frameworks</a><a href="#controls">Controls</a><a href="#mitigations">Mitigations</a><a href="#about">About</a>
-</nav>
+<header><div class="hd">
+<a class="brand" href="#explore"><b>Setu</b><span>AI risk crosswalk</span></a>
+<div class="srch"><input id="q" type="search" autocomplete="off" placeholder="Search risks, controls, clauses (press /)" aria-label="Search risks, controls and framework clauses"><ul id="qr" role="listbox"></ul></div>
+<nav id="nav"><a href="#explore">Explore</a><a href="#matrix">Matrix</a><a href="#crosswalk">Crosswalk</a><a href="#gaps">Gaps</a><a href="#controls">Controls</a><a href="#mitigations">Mitigations</a><a href="#sources">Sources</a></nav>
 </div></header>
 
 <style>
 .view{display:none}.view.on{display:block}
-.hero{display:grid;gap:20px}
-.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:8px}
-.figs div b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
-.figs div span{color:var(--mut);font-size:14px}
-#metro{width:100%;min-width:880px;display:block}
-#metro text{font-family:Figtree,system-ui,sans-serif}
-.legend-note{font-size:14px;color:var(--mut)}
-.doms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px 36px}
-.dom h3{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.dom h3 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;flex:none}
-.sr{display:grid;grid-template-columns:42px minmax(0,1fr) 44px;gap:8px;align-items:center;text-decoration:none;padding:8px 0;border-top:1px solid var(--line);min-height:44px}
-.sr:hover .nm{text-decoration:underline}
-.sr .id{font-weight:800}
-.sr .bar{height:6px;background:var(--soft);border-radius:3px;margin-top:4px}
-.sr .bar i{display:block;height:100%;background:var(--red);border-radius:3px}
-.sr .n{text-align:right;font-weight:600}
+.intro{display:grid;gap:20px 48px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+@media(max-width:900px){.intro{grid-template-columns:1fr}}
+.intro h1{max-width:18ch;font-size:clamp(30px,3.8vw,44px)}
+#v-explore{padding-top:clamp(18px,2.5vw,32px)}
+.lede{max-width:60ch;margin-top:14px;color:var(--mut);font-size:17px}
+.doors{display:grid;gap:10px}
+.door{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.door label{font-size:14px;font-weight:700}
+.door select{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;margin-top:28px;align-items:start}
+@media(max-width:1000px){.stage{grid-template-columns:1fr}}
+.colh{display:grid;grid-template-columns:var(--cols);font-size:13px;color:var(--mut);margin-bottom:6px}
+#sk{width:100%;display:block;touch-action:manipulation}
+#sk .nd{cursor:pointer}
+#sk .nd:focus-visible rect{outline:none;stroke:var(--eu);stroke-width:3}
+#sk text{font-family:"Public Sans",system-ui,sans-serif;fill:var(--ink)}
+.panel{background:var(--panel);border-radius:14px;padding:20px;position:sticky;top:84px}
+@media(max-width:1000px){.panel{position:static}}
+.panel h3{margin-bottom:8px}
+.panel p+p{margin-top:10px}
+.panel .tag{font-size:13px;color:var(--mut);margin-bottom:6px}
+.kpis{display:flex;gap:18px 28px;flex-wrap:wrap;margin:14px 0}
+.kpis div b{display:block;font-size:28px;font-weight:800;line-height:1}
+.kpis div span{font-size:13px;color:var(--mut)}
+.fwline{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.fwline i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.fwline b{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.note{font-size:14px;color:var(--mut);margin-top:10px;max-width:80ch}
 </style>
 <main>
-<section class="view band" id="v-map"><div class="wrap hero">
-<div>
-<h1>Every MIT AI risk, mapped to the frameworks that govern it</h1>
-<p class="mut" style="max-width:70ch;margin:12px 0 0">Each line is a framework and each stop is one of MIT's 24 risk subdomains. The bigger the stop, the more items from that framework the risk's technical controls reference. Select a stop to open the risk.</p>
-<div class="figs" id="figs"></div>
+<section class="view band" id="v-explore"><div class="wrap">
+<div class="intro">
+<div><h1>Trace any AI risk to the controls and clauses that answer it</h1>
+<p class="lede">Setu connects MIT's 24 AI risk areas to 93 controls and nine frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP and MITRE ATLAS. Select anything in the diagram to follow its path.</p></div>
+<div class="doors">
+<div class="door"><label for="d1">Start from a risk</label><select id="d1"></select></div>
+<div class="door"><label for="d2">Start from a regulation or standard</label><select id="d2"></select></div>
+<div class="door"><label for="d3">Start from a control</label><select id="d3"></select></div>
 </div>
-<div class="scroll"><svg id="metro" role="img" aria-label="Framework coverage map across 24 MIT risk subdomains"></svg></div>
-<p class="legend-note">Coverage comes from the technical controls mapped to each subdomain's MIT V4 risks (controls that account for at least 5% of a subdomain's mappings). Hollow stops: no item from that framework.</p>
-<h2 style="margin-top:24px">Risk subdomains</h2>
-<div class="doms" id="doms"></div>
+</div>
+<div class="stage">
+<div>
+<div class="scroll" id="skwrap"><svg id="sk" role="img" aria-label="Flow from 24 AI risk areas through 13 control families to nine frameworks"></svg></div>
+<div class="legend" id="sklegend"></div>
+<p class="note">Band width is the number of MIT risk entries a control is mapped to. Where a control cites several frameworks, its weight is shared equally between them.</p>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
 </div></section>
 
 <style>
-.crumb{font-size:14px;color:var(--mut);margin-bottom:10px}
-.rhead{border-left:10px solid var(--red);padding-left:18px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px;margin-top:28px}
-.card{border-top:4px solid var(--ink);padding-top:12px}
-.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 14px;margin:10px 0 0}
-.kv dt{color:var(--mut)}.kv dd{margin:0}
-.fwrow{padding:10px 0;border-top:1px solid var(--line)}
-.fwrow h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
-.fwrow h4 i{width:14px;height:14px;border-radius:50%;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:13px;border:2px solid var(--c,var(--ink));border-radius:999px;padding:3px 10px;text-decoration:none;line-height:1.3}
-.chip.cur{background:var(--c,var(--ink));color:#fff}
-.ctl{display:grid;grid-template-columns:76px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;min-height:44px}
-.ctl b{font-weight:800}.ctl .bar{height:6px;background:var(--soft);border-radius:3px;margin-top:4px}.ctl .bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
-.ctl .n{text-align:right;color:var(--mut);font-size:14px}
-.toggle{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.toggle button,.btn{border:2px solid var(--ink);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
-.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.mit{padding:10px 0;border-top:1px solid var(--line)}
-.mit .m1{font-weight:600}.mit .m2{font-size:14px;color:var(--mut)}
-</style>
-<section class="view band" id="v-risk"><div class="wrap" id="risk"></div></section>
-
-<style>
-.fwtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.fwtabs a{text-decoration:none;border:2px solid var(--c);border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
-.fwtabs a i{width:12px;height:12px;border-radius:50%;background:var(--c)}
-.fwtabs a[aria-current=true]{background:var(--c);color:#fff}
-.fwtabs a[aria-current=true] i{background:#fff}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin:16px 0}
+.tabs button{border:0;background:transparent;border-radius:8px;min-height:40px;padding:0 14px;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mut);font-weight:600}
-.dots{display:flex;flex-wrap:wrap;gap:4px}
-.dots a{font-size:12px;padding:2px 7px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:600}
-.item-id{font-weight:800;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.mx{border-collapse:separate;border-spacing:3px;width:auto}
+.mx th,.mx td{border:0;padding:0}
+.mx thead th{font-size:12px;font-weight:700;color:var(--ink);height:120px;vertical-align:bottom;padding:0 0 6px}
+.mx thead th div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;margin:0 auto}
+.mx thead th i{display:block;height:4px;border-radius:2px;background:var(--c);margin:6px 4px 0}
+.mx tbody th{position:sticky;left:0;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink);padding:0 10px 0 0;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis;height:34px}
+.mx tbody th b{font-weight:800;display:inline-block;width:2.4em}
+.mx tr.dh th{font-size:13px;color:var(--mut);font-weight:700;padding-top:12px;height:auto;position:static;background:none}
+.mx td button{width:100%;min-width:44px;height:34px;border:0;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+@media(max-width:600px){.mx tbody th{max-width:132px;font-size:13px}.mx tbody th b{width:2.2em}.mx thead th{height:104px}}
+.mx td button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.q0{background:var(--q0);color:var(--mut)}.q1{background:var(--q1)}.q2{background:var(--q2)}.q3{background:var(--q3)}.q4{background:var(--q4);color:light-dark(#fff,#0e1116)}.q5{background:var(--q5);color:light-dark(#fff,#0e1116)}.q6{background:var(--q6);color:light-dark(#fff,#0e1116)}.q7{background:var(--q7);color:light-dark(#fff,#0e1116)}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:12px}
+.scale i{width:22px;height:12px;border-radius:3px}
+.drawer{margin-top:20px;border-top:3px solid var(--ink);padding-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;line-height:1.3;border:1px solid var(--line);border-left:4px solid var(--c,var(--ink));border-radius:6px;padding:5px 9px;text-decoration:none;background:var(--bg)}
+.chip:hover{border-color:var(--ink);border-left-color:var(--c,var(--ink))}
+.chip b{font-weight:700}
 </style>
-<section class="view band" id="v-frameworks"><div class="wrap">
-<h1>Frameworks</h1>
-<p class="mut" style="max-width:70ch">Pick a framework to see each of its items, the technical controls that cite it, and the risk subdomains those controls address. Items with no control are listed too, so gaps are visible.</p>
-<div class="fwtabs" id="fwtabs"></div>
-<div id="fwbody"></div>
+<section class="view band" id="v-matrix"><div class="wrap">
+<h1>Coverage matrix</h1>
+<p class="lede">Each cell counts what links a risk area to a framework or control family. Darker means more. Select a cell to see exactly which clauses or controls sit behind it.</p>
+<div class="tabs" role="group" aria-label="Columns"><button id="mxF" aria-pressed="true">Frameworks</button><button id="mxC" aria-pressed="false">Control families</button></div>
+<div class="scroll"><table class="mx" id="mx"></table></div>
+<div class="scale" id="mxscale"></div>
+<div class="drawer" id="mxd" hidden></div>
 </div></section>
 
 <style>
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.tools input,.tools select{border:2px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--bg);font-size:16px}
-.tools input{flex:1 1 220px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.cc{border:2px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.cc:hover{border-color:var(--ink)}
-.cc .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
-.cc b{font-size:17px;line-height:1.2}
-.cc p{margin:0;font-size:14px;color:var(--mut)}
-.fwdots{display:flex;gap:4px;margin-top:auto;padding-top:6px}
-.fwdots i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.fwdots i.off{background:transparent;border:1.5px solid var(--line)}
+.cwpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;max-width:760px;margin:18px 0 8px}
+@media(max-width:600px){.cwpick{grid-template-columns:1fr}}
+.cwpick select{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.cwhead{border-left:6px solid var(--c);padding-left:16px;margin:22px 0}
+.cwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 28px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);text-decoration:none}
+.eq span{font-size:15px}.eq small{grid-column:1/-1;height:5px;background:var(--panel);border-radius:3px}
+.eq small i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.eq em{font-style:normal;text-align:right;font-size:13px;color:var(--mut)}
+.fwh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.fwh i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+</style>
+<section class="view band" id="v-crosswalk"><div class="wrap">
+<h1>Clause-to-clause crosswalk</h1>
+<p class="lede">Pick a clause from one framework to find its counterparts in the others. Two clauses are linked when the same control answers both, so evidence gathered for one can support the other.</p>
+<div class="cwpick"><select id="cwf" aria-label="Framework"></select><select id="cwi" aria-label="Clause or item"></select></div>
+<div id="cwout"></div>
+</div></section>
+
+<style>
+.gapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 40px;margin-top:24px}
+.gap h3{display:flex;align-items:baseline;gap:12px}
+.gap h3 b{font-size:40px;line-height:1}
+.gap p.mut{margin:6px 0 12px;font-size:15px}
+.gl{padding:7px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;text-decoration:none}
+.gl b{font-weight:700}
+.gl em{font-style:normal;color:var(--mut);font-size:14px}
+</style>
+<section class="view band" id="v-gaps"><div class="wrap">
+<h1>Gaps</h1>
+<p class="lede">Where the evidence is thin. These are the clauses no control answers, the clauses resting on a single control, and the risk areas with few published mitigations for organisations that deploy AI.</p>
+<div class="gapgrid" id="gapout"></div>
+</div></section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.tools input,.tools select{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);font-size:16px}
+.tools input{flex:1 1 240px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px}
+.cc{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.cc>b{font-weight:800}
+.cc strong{font-weight:700;display:block}
+.cc p{font-size:14px;color:var(--mut);margin-top:2px}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dots i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.dots i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
 </style>
 <section class="view band" id="v-controls"><div class="wrap">
-<h1>Technical controls</h1>
-<p class="mut" style="max-width:70ch">93 controls in 13 families from airiskrepo.com. The dots show which frameworks each control references, in the order of the map's lines.</p>
-<div class="tools"><input id="cq" type="search" placeholder="Search controls" aria-label="Search controls"><select id="cf" aria-label="Family"></select></div>
+<h1>Controls</h1>
+<p class="lede">93 controls in 13 families. The squares show which frameworks each control references, in the order of the legend.</p>
+<div class="legend" id="clegend"></div>
+<div class="tools"><input id="cq" type="search" placeholder="Filter controls" aria-label="Filter controls"><select id="cf" aria-label="Control family"></select></div>
 <div class="cgrid" id="cgrid"></div>
 </div></section>
+
+<style>
+.crumb{font-size:14px;color:var(--mut);margin-bottom:12px}
+.dhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+@media(max-width:900px){.dhead{grid-template-columns:1fr}}
+.dhead h1 span{color:var(--mut);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 48px;margin-top:32px}
+.sec h3{padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 16px}
+.kv dt,.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.kv dt{color:var(--mut);font-size:15px}
+.cbar{margin-top:14px}
+.cbar h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.cbar .b{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px;background:var(--bg)}
+.cbar .b span{display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.cbar .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:6px}
+.cbar .lg span{display:flex;align-items:center;gap:5px}.cbar .lg i{width:10px;height:10px;border-radius:2px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row b{font-weight:800}.row em{font-style:normal;text-align:right;color:var(--mut);font-size:14px}
+.row .bar{display:block;height:5px;background:var(--panel);border-radius:3px;margin-top:5px}.row .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.fwblock{padding:10px 0;border-bottom:1px solid var(--line)}
+.fwblock .fwh{font-weight:700;font-size:15px}
+.mit{padding:10px 0;border-bottom:1px solid var(--line)}
+.mit div{font-weight:600}.mit small{color:var(--mut);font-size:13px}
+@media print{header,.noprint,footer{display:none!important}.band{padding:0}.two{display:block}.sec{break-inside:avoid;margin-top:18px}body{font-size:12px}}
+</style>
+<section class="view band" id="v-risk"><div class="wrap" id="risk"></div></section>
 <section class="view band" id="v-control"><div class="wrap" id="control"></div></section>
 
 <section class="view band" id="v-mitigations"><div class="wrap">
 <h1>MIT mitigations</h1>
-<p class="mut" style="max-width:70ch">All 2,206 mitigations from MIT's AI Risk Mitigation Repository, coded by risk subdomain, implementing actor and lifecycle stage.</p>
-<div class="tools"><input id="mq" type="search" placeholder="Search mitigations" aria-label="Search mitigations"><select id="ms" aria-label="Risk subdomain"></select><select id="ma" aria-label="Implementing actor"></select></div>
+<p class="lede">2,206 mitigations from MIT's AI Risk Mitigation Repository, each coded to a risk area, the actor who implements it and a lifecycle stage.</p>
+<div class="tools"><input id="mq" type="search" placeholder="Filter mitigations" aria-label="Filter mitigations"><select id="ms" aria-label="Risk area"></select><select id="ma" aria-label="Implementing actor"></select></div>
 <p class="mut" id="mcount">Loading mitigations…</p>
-<div class="scroll"><table class="stack" id="mt"><thead><tr><th>ID</th><th>Mitigation</th><th>Subdomain</th><th>Actor</th><th>Stage</th><th>Source</th></tr></thead><tbody></tbody></table></div>
-<div style="margin-top:14px;display:flex;gap:10px"><button class="btn" id="mmore" hidden>Show more</button></div>
+<div class="scroll"><table class="stack" id="mt"><thead><tr><th>ID</th><th>Mitigation</th><th>Risk area</th><th>Actor</th><th>Stage</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="btn ghost" id="mmore" hidden>Show 100 more</button></div>
 </div></section>
 
 <style>
-.about{max-width:76ch}.about h2{margin:28px 0 8px}.about li{margin:6px 0}
-footer{border-top:4px solid var(--ink);font-size:14px;color:var(--mut)}
+.prose{max-width:72ch}.prose h2{margin:32px 0 10px}.prose li{margin:8px 0}.prose p{margin:10px 0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </style>
-<section class="view band" id="v-about"><div class="wrap about">
-<h1>About Setu</h1>
-<p><b>Setu</b> (सेतु) is Sanskrit for "bridge". This site bridges MIT's catalogue of AI risks and the frameworks, controls and mitigations that address them.</p>
-<h2>What's in it</h2>
+<section class="view band" id="v-sources"><div class="wrap prose">
+<h1>Sources</h1>
+<p>Setu is built from the following published sources.</p>
 <ul>
-<li><b>Risks:</b> MIT AI Risk Repository domain taxonomy (7 domains, 24 subdomains). Risk counts and causal patterns from the AI Risk Database V4 (3 December 2025): 1,511 coded risks, excluding additional-evidence rows and 236 entries MIT excluded.</li>
-<li><b>Mitigations:</b> MIT AI Risk Mitigation Repository, 2,206 mitigations from 47 documents, coded by MIT to risk subdomain, actor, lifecycle stage and NIST AI RMF function.</li>
-<li><b>Technical controls and framework links:</b> airiskrepo.com (github.com/Frohrer/ai-risk-repo): 93 controls, each linked to OWASP LLM and Agentic Top 10, OWASP ML Top 10, OWASP AI Exchange, MITRE ATLAS, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 Annex A and the EU AI Act, plus the MIT risk-to-control mapping.</li>
-<li><b>AI Control Tower layer:</b> the suggested risk statement, control, lifecycle gate, owner role and the "our mapping" framework pointers are an editorial mapping for use in ServiceNow AI Control Tower.</li>
+<li><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a>, MIT FutureTech (AI Risk Database V4, December 2025). CC BY 4.0.</li>
+<li><a href="https://airisk.mit.edu/ai-risk-mitigations">MIT AI Risk Mitigation Repository</a>, MIT FutureTech (2026). CC BY 4.0.</li>
+<li><a href="https://airiskrepo.com/">airiskrepo.com</a>. CC BY 4.0.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EU AI Act</a>, Regulation (EU) 2024/1689.</li>
+<li><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI Risk Management Framework 1.0</a> and <a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1</a>.</li>
+<li><a href="https://www.iso.org/standard/81230.html">ISO/IEC 42001:2023</a>, Annex A.</li>
+<li><a href="https://genai.owasp.org/">OWASP GenAI Security Project</a> (LLM Top 10 2026 edition, Agentic Top 10 2026), <a href="https://mltop10.info/">OWASP ML Top 10</a> and <a href="https://owaspai.org/">OWASP AI Exchange</a>.</li>
+<li><a href="https://atlas.mitre.org/">MITRE ATLAS</a>. Apache 2.0.</li>
 </ul>
-<h2>Read it with care</h2>
-<ul>
-<li>The risk-to-control mappings, control text and framework links from airiskrepo.com were generated with an AI model, not by MIT. Treat them as a starting point and verify against the source standards.</li>
-<li>Framework pointers are not legal advice. Check EU AI Act applicability (provider vs deployer, high-risk status) with counsel.</li>
-<li>Counts move as MIT updates its repository.</li>
-</ul>
-<h2>Sources</h2>
-<p>Every number and link on this site comes from one of these published sources. Nothing is estimated.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Version used</th><th>What it provides here</th><th>Who produced it</th></tr></thead><tbody>
-<tr><td><a href="https://airisk.mit.edu/risks">MIT AI Risk Repository</a>: domain and causal taxonomies</td><td>Taxonomy v3 definitions; AI Risk Database V4, 3 December 2025</td><td>The 7 domains and 24 subdomains, their definitions, risk counts (1,511 coded risks) and causal patterns</td><td>MIT FutureTech, peer-reviewed method (Slattery et al., arXiv:2408.12622)</td></tr>
-<tr><td><a href="https://airisk.mit.edu/ai-risk-mitigations">MIT AI Risk Mitigation Repository</a></td><td>2026 release, 2,206 mitigations from 47 documents</td><td>Mitigations per subdomain, implementing actor, lifecycle stage, NIST function and source document</td><td>MIT FutureTech; coded by human reviewers and an AI pipeline, as MIT marks per row</td></tr>
-<tr><td><a href="https://airiskrepo.com/">airiskrepo.com</a> (<a href="https://github.com/Frohrer/ai-risk-repo">source</a>)</td><td>Controls catalog 14 December 2026; risk mappings 1 December 2026</td><td>93 technical controls, which controls address each MIT risk, and each control's references to the frameworks on this site</td><td>Independent open-source project; mappings and control text generated with an AI model</td></tr>
-<tr><td>Official framework texts</td><td>EU AI Act (Regulation (EU) 2024/1689); NIST AI RMF 1.0; NIST AI 600-1; ISO/IEC 42001:2023 Annex A; OWASP LLM Top 10 2025 and 2026; OWASP Agentic Top 10 2026; OWASP ML Top 10 2023; OWASP AI Exchange; MITRE ATLAS</td><td>Item names and links; follow each chip to the official text</td><td>EU, NIST, ISO, OWASP Foundation, MITRE</td></tr>
-<tr><td>Editorial AI governance layer</td><td>19 December 2026</td><td>Per subdomain: risk statement, control, NIST trustworthiness characteristic, EU AI Act and ISO pointers, lifecycle gate, owner role, notes. Shown as filled chips and the "In AI Control Tower" panel</td><td>Written for this site by a practitioner; not legal advice</td></tr>
-</tbody></table></div>
-<h2>Licences</h2>
-<p>MIT AI Risk Repository and Mitigation Repository: CC BY 4.0 (<a href="https://airisk.mit.edu/">airisk.mit.edu</a>). airiskrepo.com controls and mappings: CC BY 4.0. MITRE ATLAS names: Apache 2.0. Framework names belong to their publishers; follow the links for the official text.</p>
+<h2>Reading it</h2>
+<p>Mappings between risks, controls and clauses are a starting point for analysis. Some were produced with AI assistance; check each against the official text before relying on it. Nothing here is legal advice.</p>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Data: MIT AI Risk Initiative (CC BY 4.0) · airiskrepo.com (CC BY 4.0) · MITRE ATLAS (Apache 2.0). Built 19 December 2026. <a href="https://github.com/dhruv29/Setu">Source on GitHub</a><br>A personal project by Dhruv Gupta, not affiliated with MIT, airiskrepo.com, ServiceNow or any employer.</div></footer>
+<footer class="band"><div class="wrap">Setu (सेतु, "bridge"). A personal project, not affiliated with MIT, the framework publishers, ServiceNow or any employer. Data CC BY 4.0. <a href="https://github.com/dhruv29/Setu">Source on GitHub</a></div></footer>
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COL={eu_ai_act:'var(--blue)',nist_ai_rmf:'var(--red)',iso_42001:'var(--green)',nist_ai_600_1:'var(--amber)',owasp_llm_2025:'var(--blk)',owasp_llm_2026:'var(--gray)',owasp_agentic_2026:'var(--mag)',owasp_ml_2023:'var(--teal)',mitre_atlas:'#7a3cff',owasp_aix:'var(--gray)'};
-const SHORT={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST AI RMF',iso_42001:'ISO/IEC 42001',nist_ai_600_1:'NIST AI 600-1',owasp_llm_2025:'OWASP LLM 2025',owasp_llm_2026:'OWASP LLM 2026',owasp_agentic_2026:'OWASP Agentic',owasp_ml_2023:'OWASP ML',mitre_atlas:'MITRE ATLAS',owasp_aix:'OWASP AI Exchange'};
-const DSHORT={1:'Discrimination',2:'Privacy & security',3:'Misinformation',4:'Malicious use',5:'Human-AI interaction',6:'Socioeconomic',7:'AI system safety'};
-const MAPFW=['eu_ai_act','nist_ai_rmf','iso_42001','nist_ai_600_1','owasp_llm_2025','owasp_agentic_2026','owasp_ml_2023','mitre_atlas'];
-let D=null,M=null,CT={};
-const fwSlug=k=>k.replace(/_/g,'-'),fwKey=s=>s.replace(/-/g,'_');
+const FAM={EU:'var(--eu)',NIST:'var(--nist)',ISO:'var(--iso)',OWASP:'var(--owasp)',MITRE:'var(--mitre)'};
+const SH={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST AI RMF',nist_ai_600_1:'NIST AI 600-1',iso_42001:'ISO/IEC 42001',owasp_llm_2026:'OWASP LLM Top 10',owasp_agentic_2026:'OWASP Agentic Top 10',owasp_ml_2023:'OWASP ML Top 10',owasp_aix:'OWASP AI Exchange',mitre_atlas:'MITRE ATLAS'};
+const SS={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST RMF',nist_ai_600_1:'NIST 600-1',iso_42001:'ISO 42001',owasp_llm_2026:'OWASP LLM',owasp_agentic_2026:'OWASP Agentic',owasp_ml_2023:'OWASP ML',owasp_aix:'OWASP AIX',mitre_atlas:'MITRE ATLAS'};
+const FS={GOV:'Governance',DAT:'Data & privacy',SUP:'Supply chain',MOD:'Model development',EVL:'Evaluation & red teaming',INP:'Input controls',OUT:'Output controls',AGT:'Agents & tools',ACC:'Access & protection',RUN:'Runtime resilience',MON:'Monitoring & response',HUM:'Human oversight',SOC:'Societal & environmental'};
+const DOM={1:'Discrimination & toxicity',2:'Privacy & security',3:'Misinformation',4:'Malicious actors',5:'Human-computer interaction',6:'Socioeconomic & environmental',7:'AI system safety'};
+let D,M=null,CT={},FWS=[],TOT={},BASE,SEL=null;
+const col=k=>FAM[D.fwFamily[k]];
+const fwsOf=c=>FWS.filter(k=>(c.refs[k]||[]).length);
+const nm=(k,i)=>D.fw[k].items[i]||i;
+const lk=(k,i)=>D.fw[k].links[i]||D.fw[k].url;
+const label=(k,i)=>nm(k,i)===i?i:i+' '+nm(k,i);
 const subSlug=id=>'risk-'+id.replace('.','-');
-function rel(s){const e=Object.entries(s.tc).sort((a,b)=>b[1]-a[1]);const t=e.reduce((a,b)=>a+b[1],0);return e.filter(([k,v])=>v>=Math.max(2,t*0.05))}
-function itemsFor(s,k){const set=new Set();for(const [c] of rel(s))(CT[c]?.refs[k]||[]).forEach(x=>set.add(x));return [...set]}
-function itemName(k,i){return D.fw[k].items[i]||i}
-function itemLink(k,i){return D.fw[k].links[i]||D.fw[k].url}
+const ctlSlug=id=>'control-'+id.toLowerCase();
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const cwSlug=(k,i)=>'cw-'+norm(k)+'--'+norm(i);
+function rel(s){const e=Object.entries(s.tc).sort((a,b)=>b[1]-a[1]);const t=e.reduce((a,b)=>a+b[1],0);return e.filter(([,v])=>v>=Math.max(2,t*.05))}
+function itemsFor(s,k){const set=new Set(k==='eu_ai_act'?s.eu:[]);for(const [c] of rel(s))(CT[c]?.refs[k]||[]).forEach(x=>set.add(x));return [...set]}
+const famOf=c=>CT[c].f;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const n0=v=>Number(v).toLocaleString('en-GB');
 
-function figs(){
-  const n=D.subs.reduce((a,s)=>a+s.n,0);
-  const f=[[n.toLocaleString('en-GB'),'risks in MIT database V4'],['24','risk subdomains'],[D.controls.length,'technical controls'],['2,206','MIT mitigations'],[D.fwOrder.length,'frameworks linked']];
-  $('#figs').innerHTML=f.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+/* ---------- flows ---------- */
+function flows(sel){
+  const L1={},L2={};const add=(o,a,b,v)=>{(o[a]??={})[b]=(o[a][b]||0)+v};
+  for(const s of D.subs){
+    if(sel?.t==='sub'&&s.id!==sel.id)continue;
+    for(const [c,v] of Object.entries(s.tc)){
+      const C=CT[c];if(!C)continue;
+      if(sel?.t==='fam'&&C.f!==sel.id)continue;
+      if(sel?.t==='ctl'&&c!==sel.id)continue;
+      const F=fwsOf(C);
+      if(sel?.t==='fw'&&!F.includes(sel.id))continue;
+      add(L1,s.id,C.f,v);
+      for(const k of F){if(sel?.t==='fw'&&k!==sel.id)continue;add(L2,C.f,k,v/F.length)}
+    }
+  }
+  return {L1,L2};
 }
-function doms(){
-  const max=Math.max(...D.subs.map(s=>s.n));
-  $('#doms').innerHTML=Object.entries(D.domains).map(([d,name])=>`<div class="dom"><h3><span>${d}</span>${esc(name)}</h3>${D.subs.filter(s=>s.d===d).map(s=>`<a class="sr" href="#${subSlug(s.id)}"><span class="id">${esc(s.id)}</span><span><span class="nm">${esc(s.name)}</span><span class="bar"><i style="width:${(100*s.n/max).toFixed(1)}%"></i></span></span><span class="n">${s.n}</span></a>`).join('')}</div>`).join('');
-}
-function drawMetro(){
-  const svg=$('#metro');const W=Math.max(svg.clientWidth,880);
-  const L=150,R=20,T=84,RH=44,H=T+MAPFW.length*RH+44;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
-  const groups=Object.keys(D.domains),gap=18;
-  const step=(W-L-R-gap*(groups.length-1))/(D.subs.length-1+0.0001);
-  let x=L,pos={},prev=null;
-  D.subs.forEach((s,i)=>{if(prev&&prev!==s.d)x+=gap;pos[s.id]=x;x+=step;prev=s.d});
+
+/* ---------- sankey ---------- */
+function drawSankey(){
+  const svg=$('#sk'),wrap=$('#skwrap');
+  const W=Math.max(wrap.clientWidth,340),narrow=W<720;
+  const H=narrow?660:720,LW=narrow?40:248,RW=narrow?96:172,NW=10;
+  const x0=LW,x2=W-RW-NW,x1=Math.round(x0+(x2-x0)*.42);
+  const fams=Object.keys(D.families);
+  const vS={},vF={},vK={};
+  for(const [s,o] of Object.entries(BASE.L1))for(const [f,v] of Object.entries(o)){vS[s]=(vS[s]||0)+v;vF[f]=(vF[f]||0)+v}
+  for(const [f,o] of Object.entries(BASE.L2))for(const [k,v] of Object.entries(o))vK[k]=(vK[k]||0)+v;
+  const total=Object.values(vS).reduce((a,b)=>a+b,0);
+  const gS=3,gD=10,gF=8,gK=12;
+  const leftGaps=(D.subs.length-1)*gS+6*gD;
+  const kk=(H-leftGaps)/total;
+  const N={};let y=0,prev=null;
+  for(const s of D.subs){if(prev&&prev!==s.d)y+=gD;else if(prev)y+=gS;const h=Math.max(2,(vS[s.id]||0)*kk);N['s'+s.id]={x:x0,y,h};y+=h;prev=s.d}
+  const place=(keys,vals,gap,x,pre)=>{const hs=keys.map(k=>Math.max(2,(vals[k]||0)*kk));const tot=hs.reduce((a,b)=>a+b,0)+gap*(keys.length-1);let yy=(H-tot)/2;keys.forEach((k,i)=>{N[pre+k]={x,y:yy,h:hs[i]};yy+=hs[i]+gap})};
+  place(fams,vF,gF,x1,'f');place(FWS,vK,gK,x2,'k');
+  const band=(xa,ya,xb,yb,w)=>{const xm=(xa+xb)/2;return `M${xa},${ya}C${xm},${ya} ${xm},${yb} ${xb},${yb}L${xb},${yb+w}C${xm},${yb+w} ${xm},${ya+w} ${xa},${ya+w}Z`};
+  function links(F,cls,colorFn,opa){
+    let o='';const outS={},inF={},outF={},inK={};
+    for(const s of D.subs){const m=F.L1[s.id];if(!m)continue;for(const f of fams){const v=m[f];if(!v)continue;const w=v*kk;const a=N['s'+s.id],b=N['f'+f];const ya=a.y+(outS[s.id]||0),yb=b.y+(inF[f]||0);outS[s.id]=(outS[s.id]||0)+w;inF[f]=(inF[f]||0)+w;
+      o+=`<path class="${cls}" d="${band(a.x+NW,ya,b.x,yb,w)}" fill="${colorFn(null)}" fill-opacity="${opa[0]}"><title>${esc(s.id+' '+s.name+' → '+D.families[f]+': '+Math.round(v)+' mappings')}</title></path>`}}
+    for(const f of fams){const m=F.L2[f];if(!m)continue;for(const k of FWS){const v=m[k];if(!v)continue;const w=v*kk;const a=N['f'+f],b=N['k'+k];const ya=a.y+(outF[f]||0),yb=b.y+(inK[k]||0);outF[f]=(outF[f]||0)+w;inK[k]=(inK[k]||0)+w;
+      o+=`<path class="${cls}" d="${band(a.x+NW,ya,b.x,yb,w)}" fill="${colorFn(k)}" fill-opacity="${opa[1]}"><title>${esc(D.families[f]+' → '+SH[k]+': '+v.toFixed(1)+' weighted mappings')}</title></path>`}}
+    return o;
+  }
   let o='';
-  groups.forEach(d=>{const ss=D.subs.filter(s=>s.d===d);const a=pos[ss[0].id],b=pos[ss[ss.length-1].id];
-    o+=`<rect x="${a-12}" y="${T-22}" width="${b-a+24}" height="${MAPFW.length*RH+32}" rx="10" fill="var(--soft)"/>`;
-    const w=(d+'. '+DSHORT[d]).split(' ');const ln=w.length>2?[w.slice(0,2).join(' '),w.slice(2).join(' ')]:b-a<90&&w.length>1?[w[0],w.slice(1).join(' ')]:[w.join(' ')];o+=`<text x="${(a+b)/2}" y="${T-30-(ln.length-1)*13}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${ln.map((t,i)=>`<tspan x="${(a+b)/2}" dy="${i?13:0}">${esc(t)}</tspan>`).join('')}</text>`});
-  MAPFW.forEach((k,r)=>{const y=T+r*RH+10;const c=COL[k];
-    o+=`<text x="${L-22}" y="${y+5}" text-anchor="end" font-size="14" font-weight="800" fill="var(--ink)">${esc(SHORT[k])}</text>`;
-    o+=`<line x1="${L-12}" x2="${W-R+4}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
-    D.subs.forEach(s=>{const n=itemsFor(s,k).length;const cx=pos[s.id];
-      const rr=n?Math.min(6+n*1.6,16):5;
-      o+=`<a href="#${subSlug(s.id)}"><title>${esc(s.id+' '+s.name+' · '+SHORT[k]+': '+n+' item'+(n===1?'':'s'))}</title><circle cx="${cx}" cy="${y}" r="${rr}" fill="${n?'var(--bg)':'var(--bg)'}" stroke="${n?'var(--ink)':c}" stroke-width="${n?4:2.5}"/>${n>2?`<text x="${cx}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">${n}</text>`:''}</a>`});
-  });
-  D.subs.forEach(s=>{o+=`<a href="#${subSlug(s.id)}"><text x="${pos[s.id]}" y="${H-14}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mut)">${esc(s.id)}</text></a>`});
-  svg.innerHTML=o;
+  const hasSel=!!SEL;
+  o+=links(BASE,'bl',k=>k?col(k):'var(--ink)',hasSel?[.04,.07]:[.10,.30]);
+  if(hasSel)o+=links(flows(SEL),'hl',k=>k?col(k):'var(--ink)',[.42,.75]);
+  const on=(t,id)=>SEL&&SEL.t===t&&SEL.id===id;
+  const sub=SEL?.t==='sub'?null:null;
+  // nodes
+  for(const s of D.subs){const n=N['s'+s.id];const act=on('sub',s.id);
+    const lab=narrow?s.id:s.id+'  '+(s.name.length>27?s.name.slice(0,26).trim()+'…':s.name);
+    o+=`<g class="nd" tabindex="0" role="button" data-t="sub" data-id="${esc(s.id)}" aria-label="${esc(s.id+' '+s.name)}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" fill="var(--ink)" opacity="${hasSel&&!act?.35:1}"/><rect x="0" y="${n.y-2}" width="${n.x+NW}" height="${n.h+4}" fill="transparent"/><text x="${n.x-8}" y="${n.y+n.h/2+4}" text-anchor="end" font-size="${narrow?12:13}" font-weight="${act?800:500}">${esc(lab)}</text></g>`}
+  if(!narrow){let pd=null;for(const s of D.subs){if(s.d!==pd){/* domain marks */}pd=s.d}}
+  for(const f of fams){const n=N['f'+f];const act=on('fam',f);
+    o+=`<g class="nd" tabindex="0" role="button" data-t="fam" data-id="${esc(f)}" aria-label="${esc(D.families[f])}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" fill="var(--ink)" opacity="${hasSel&&!act?.35:1}"/><rect x="${n.x-4}" y="${n.y-3}" width="${narrow?60:170}" height="${n.h+6}" fill="transparent"/><text x="${n.x+NW+6}" y="${n.y+n.h/2+4}" font-size="${narrow?11:13}" font-weight="${act?800:600}" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(narrow?f:FS[f])}</text></g>`}
+  for(const k of FWS){const n=N['k'+k];const act=on('fw',k);
+    o+=`<g class="nd" tabindex="0" role="button" data-t="fw" data-id="${esc(k)}" aria-label="${esc(SH[k])}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" fill="${col(k)}" opacity="${hasSel&&!act&&SEL.t==='fw'?.35:1}"/><rect x="${n.x-4}" y="${n.y-3}" width="${RW+14}" height="${n.h+6}" fill="transparent"/><text x="${n.x+NW+6}" y="${n.y+n.h/2+4}" font-size="${narrow?11:13}" font-weight="${act?800:600}">${esc(narrow?SS[k]:SH[k])}</text></g>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;
+}
+function select(t,id){SEL=(SEL&&SEL.t===t&&SEL.id===id)?null:{t,id};drawSankey();panel()}
+
+/* ---------- panel ---------- */
+function fwSummary(itemsByFw){
+  return FWS.filter(k=>itemsByFw[k]?.length).map(k=>`<div class="fwline" style="--c:${col(k)}"><i></i><span><b>${esc(SH[k])}</b><br><span class="mut" style="font-size:13px">${itemsByFw[k].slice(0,4).map(i=>esc(i)).join(', ')}${itemsByFw[k].length>4?' and '+(itemsByFw[k].length-4)+' more':''}</span></span><span>${itemsByFw[k].length}</span></div>`).join('');
+}
+function panel(){
+  const p=$('#panel');
+  if(!SEL){
+    const fwCount=FWS.map(k=>[k,D.subs.filter(s=>itemsFor(s,k).length).length]);
+    const most=[...D.subs].sort((a,b)=>b.n-a.n)[0];
+    const thin=D.subs.filter(s=>s.mDep<=2&&s.id!=='7.5').length;
+    p.innerHTML=`<div class="tag">How to read this</div><h3>Risks on the left, controls in the middle, frameworks on the right</h3>
+    <p>Select a risk area, control family or framework to light up its path. The panel explains what it connects to.</p>
+    <div class="kpis"><div><b>${n0(D.subs.reduce((a,s)=>a+s.n,0))}</b><span>MIT risk entries</span></div><div><b>${D.controls.length}</b><span>controls</span></div><div><b>${FWS.length}</b><span>frameworks</span></div></div>
+    <p><b>${esc(most.id+' '+most.name)}</b> has the most documented risks (${most.n}).</p>
+    <p><b>${thin}</b> risk areas have two or fewer published mitigations for organisations deploying AI. <a href="#gaps">See the gaps</a>.</p>`;
+    return;
+  }
+  if(SEL.t==='sub'){
+    const s=D.subs.find(x=>x.id===SEL.id);const by={};FWS.forEach(k=>by[k]=itemsFor(s,k));
+    const fl=flows(SEL).L1[s.id]||{};const fams=Object.entries(fl).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([f])=>D.families[f]);
+    const nf=FWS.filter(k=>by[k].length).length,ni=FWS.reduce((a,k)=>a+by[k].length,0);
+    p.innerHTML=`<div class="tag">Risk area ${esc(s.id)} · ${esc(DOM[s.d])}</div><h3>${esc(s.name)}</h3>
+    <p>${s.n} risks in MIT's database. Its controls sit mostly in <b>${esc(fams.join(', '))}</b>, and reference <b>${ni}</b> clauses across <b>${nf}</b> frameworks.</p>
+    <div style="margin-top:12px">${fwSummary(by)}</div>
+    <div class="btnrow"><a class="btn" href="#${subSlug(s.id)}">Open risk summary</a><button class="btn ghost" data-clear>Clear</button></div>`;
+  }else if(SEL.t==='fam'){
+    const f=SEL.id;const cs=D.controls.filter(c=>c.f===f);const fl=flows(SEL);
+    const subs=Object.entries(fl.L1).map(([s,o])=>[s,o[f]||0]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const by={};FWS.forEach(k=>{by[k]=[...new Set(cs.flatMap(c=>c.refs[k]||[]))]});
+    p.innerHTML=`<div class="tag">Control family</div><h3>${esc(D.families[f])}</h3>
+    <p>${cs.length} controls. Most used for ${subs.map(([s])=>`<a href="#${subSlug(s)}">${esc(s)}</a>`).join(', ')}.</p>
+    <div class="chips" style="margin:12px 0">${cs.map(c=>`<a class="chip" href="#${ctlSlug(c.id)}"><b>${esc(c.id)}</b> ${esc(c.name)}</a>`).join('')}</div>
+    ${fwSummary(by)}<div class="btnrow"><button class="btn ghost" data-clear>Clear</button></div>`;
+  }else if(SEL.t==='fw'){
+    const k=SEL.id;const fw=D.fw[k];const items=Object.keys(fw.items);
+    const used=items.filter(i=>D.controls.some(c=>(c.refs[k]||[]).includes(i)));
+    const subs=D.subs.map(s=>[s,itemsFor(s,k).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+    p.innerHTML=`<div class="tag">Framework</div><h3>${esc(fw.name)}</h3>
+    <p><b>${used.length}</b> of ${items.length} items are answered by at least one control, reaching <b>${subs.length}</b> of 24 risk areas.</p>
+    <p class="mut" style="font-size:14px">Most connected: ${subs.slice(0,4).map(([s,n])=>`<a href="#${subSlug(s.id)}">${esc(s.id)}</a> (${n})`).join(', ')}</p>
+    <div class="btnrow"><a class="btn" href="#cw-${norm(k)}">Open in crosswalk</a><a class="btn ghost" href="${esc(fw.url)}">Official text</a><button class="btn ghost" data-clear>Clear</button></div>`;
+  }
+  p.querySelector('[data-clear]')?.addEventListener('click',()=>{SEL=null;drawSankey();panel()});
 }
 
-function risk(id){
-  const s=D.subs.find(x=>x.id===id);if(!s){location.hash='map';return}
-  const tot=Object.values(s.tc).reduce((a,b)=>a+b,0)||1;
-  const ctr=Object.entries(s.tc).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  const fwRows=D.fwOrder.map(k=>{
-    const via=itemsFor(s,k);const cur=k==='eu_ai_act'?s.eu:k==='iso_42001'?[]:[];
-    const extra=k==='iso_42001'&&s.iso.length?`<div class="mut" style="font-size:13px;margin-top:4px">Our mapping: ${esc(s.isoTxt)}</div>`:'';
-    const nistc=k==='nist_ai_rmf'&&s.nistc.length?`<div class="mut" style="font-size:13px;margin-top:4px">Trustworthiness characteristic: ${esc(s.nistc.join('; '))}</div>`:'';
-    const all=[...new Set([...cur,...via])];
-    if(!all.length&&!extra&&!nistc)return '';
-    return `<div class="fwrow" style="--c:${COL[k]}"><h4><i style="background:${COL[k]}"></i>${esc(D.fw[k].name)}</h4><div class="chips">${all.map(i=>`<a class="chip${cur.includes(i)?' cur':''}" style="--c:${COL[k]}" href="${esc(itemLink(k,i))}" title="${esc(itemName(k,i))}">${esc(i===itemName(k,i)?i:i+' '+itemName(k,i))}</a>`).join('')}</div>${extra}${nistc}</div>`}).join('');
-  $('#risk').innerHTML=`<div class="crumb"><a href="#map">Map</a> › Domain ${esc(s.d)}: ${esc(D.domains[s.d])}</div>
-  <div class="rhead"><h1>${esc(s.id)} ${esc(s.name)}</h1><p class="mut" style="max-width:75ch;margin:10px 0 0">${esc(s.desc)}</p>
-  <div class="figs"><div><b>${s.n}</b><span>risks in MIT V4</span></div><div><b>${s.mAll}</b><span>MIT mitigations</span></div><div><b>${s.mDep}</b><span>for deployers</span></div><div><b>${Object.keys(s.tc).length}</b><span>technical controls linked</span></div></div>
-  <p style="margin:12px 0 0"><span class="mut">Main causal pattern:</span> ${esc(s.pat)}</p></div>
-  <div class="grid2">
-   <div class="card"><h3>In AI Control Tower</h3><dl class="kv"><dt>Risk statement</dt><dd>${esc(s.stmt)}</dd><dt>Control</dt><dd>${esc(s.ctrl)}</dd><dt>Lifecycle gate</dt><dd>${esc(s.gate)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>Note</dt><dd>${esc(s.notes)}</dd><dt>EU AI Act</dt><dd>${esc(s.euTxt)}</dd></dl></div>
-   <div class="card"><h3>Framework links</h3><p class="mut" style="font-size:14px;margin:6px 0 4px">Filled chips are from our mapping; outlined chips come through the technical controls.</p>${fwRows}</div>
-  </div>
-  <div class="grid2">
-   <div class="card"><h3>Technical controls, by share of mapped risks</h3>${ctr.map(([c,v])=>`<a class="ctl" href="#control-${esc(c.toLowerCase())}"><b>${esc(c)}</b><span>${esc(CT[c]?.name)}<span class="bar"><i style="width:${(100*v/ctr[0][1]).toFixed(0)}%"></i></span></span><span class="n">${Math.round(100*v/tot)}%</span></a>`).join('')||'<p class="mut">No controls mapped.</p>'}</div>
-   <div class="card"><h3>MIT mitigations</h3><div class="toggle"><button id="rdep" aria-pressed="true">Deployers</button><button id="rall" aria-pressed="false">All actors</button></div><div id="rmit"><p class="mut">Loading…</p></div></div>
-  </div>`;
-  let dep=true,lim=12;
-  const draw=()=>{if(!M){$('#rmit').innerHTML='<p class="mut">Loading…</p>';return}
-    const l=M.filter(m=>m[1]===s.id&&(!dep||m[3]==='Deployer'));
-    $('#rmit').innerHTML=(l.slice(0,lim).map(m=>`<div class="mit"><div class="m1">${esc(m[2])}</div><div class="m2">${esc(m[0])} · ${esc(m[3])} · ${esc(m[4])}</div></div>`).join('')||'<p class="mut">None for this filter.</p>')+(l.length>lim?`<button class="btn" id="rmore" style="margin-top:10px">Show all ${l.length}</button>`:'');
-    const b=$('#rmore');if(b)b.onclick=()=>{lim=1e4;draw()}};
-  $('#rdep').onclick=()=>{dep=true;lim=12;$('#rdep').setAttribute('aria-pressed','true');$('#rall').setAttribute('aria-pressed','false');draw()};
-  $('#rall').onclick=()=>{dep=false;lim=12;$('#rall').setAttribute('aria-pressed','true');$('#rdep').setAttribute('aria-pressed','false');draw()};
-  risk.redraw=draw;draw();
+/* ---------- matrix ---------- */
+let MXMODE='fw',MXSEL=null;
+function quant(v,max){if(!v)return 0;return Math.min(7,1+Math.floor(6*v/max))}
+function matrix(){
+  const cols=MXMODE==='fw'?FWS:Object.keys(D.families);
+  const val=(s,c)=>MXMODE==='fw'?itemsFor(s,c).length:pct(Object.entries(s.tc).filter(([k])=>CT[k]?.f===c).reduce((a,[,v])=>a+v,0),Object.values(s.tc).reduce((a,b)=>a+b,0));
+  let max=1;D.subs.forEach(s=>cols.forEach(c=>{max=Math.max(max,val(s,c))}));
+  let h=`<thead><tr><th></th>${cols.map(c=>`<th style="--c:${MXMODE==='fw'?col(c):'var(--ink)'}"><div>${esc(MXMODE==='fw'?SH[c]:D.families[c])}</div><i></i></th>`).join('')}</tr></thead><tbody>`;
+  let pd=null;
+  for(const s of D.subs){
+    if(s.d!==pd){h+=`<tr class="dh"><th colspan="${cols.length+1}">${esc(s.d+'. '+DOM[s.d])}</th></tr>`;pd=s.d}
+    h+=`<tr><th title="${esc(s.name)}"><b>${esc(s.id)}</b>${esc(s.name)}</th>${cols.map(c=>{const v=val(s,c);const on=MXSEL&&MXSEL[0]===s.id&&MXSEL[1]===c;return `<td><button class="q${quant(v,max)}${on?' sel':''}" data-s="${esc(s.id)}" data-c="${esc(c)}" aria-label="${esc(s.id+' '+(MXMODE==='fw'?SH[c]:D.families[c])+': '+v+(MXMODE==='fw'?' items':' percent'))}">${v?v+(MXMODE==='fw'?'':'%'):''}</button></td>`}).join('')}</tr>`;
+  }
+  $('#mx').innerHTML=h+'</tbody>';
+  $('#mxscale').innerHTML=`<span>${MXMODE==='fw'?'Fewer clauses':'Smaller share'}</span>${[1,2,3,4,5,6,7].map(q=>`<i class="q${q}"></i>`).join('')}<span>${MXMODE==='fw'?'More clauses':'Larger share of the risk area\'s controls'}</span>`;
+  mxDrawer();
+}
+function mxDrawer(){
+  const d=$('#mxd');if(!MXSEL){d.hidden=true;return}
+  const s=D.subs.find(x=>x.id===MXSEL[0]),c=MXSEL[1];d.hidden=false;
+  if(MXMODE==='fw'){const it=itemsFor(s,c);
+    const via=i=>rel(s).map(([k])=>k).filter(k=>(CT[k].refs[c]||[]).includes(i));
+    d.innerHTML=`<h3>${esc(s.id+' '+s.name)} × ${esc(SH[c])}</h3><p class="mut" style="margin:6px 0 14px">${it.length} items, each followed by the controls that link it to this risk area.</p>${it.map(i=>`<div class="fwblock"><a href="${esc(lk(c,i))}" class="chip" style="--c:${col(c)}"><b>${esc(i)}</b> ${esc(nm(c,i)===i?'':nm(c,i))}</a> <span class="mut" style="font-size:14px">via ${via(i).map(k=>`<a href="#${ctlSlug(k)}">${esc(k)}</a>`).join(', ')||'our risk-level mapping'}</span></div>`).join('')||'<p class="mut">No items.</p>'}<div class="btnrow"><a class="btn" href="#${subSlug(s.id)}">Open risk summary</a></div>`;
+  }else{const cs=Object.entries(s.tc).filter(([k])=>CT[k]?.f===c).sort((a,b)=>b[1]-a[1]);
+    d.innerHTML=`<h3>${esc(s.id+' '+s.name)} × ${esc(D.families[c])}</h3><p class="mut" style="margin:6px 0 14px">Controls in this family mapped to the risk area, with the number of MIT risk entries each covers.</p>${cs.map(([k,v])=>`<a class="row" href="#${ctlSlug(k)}"><b>${esc(k)}</b><span>${esc(CT[k].name)}</span><em>${v}</em></a>`).join('')||'<p class="mut">No controls.</p>'}`;
+  }
 }
 
-function frameworks(k){
-  k=k&&D.fw[k]?k:'eu_ai_act';
-  $('#fwtabs').innerHTML=D.fwOrder.map(f=>`<a href="#fw-${fwSlug(f)}" style="--c:${COL[f]}" aria-current="${f===k}"><i></i>${esc(SHORT[f])}</a>`).join('');
-  const fw=D.fw[k];
-  const rows=Object.keys(fw.items).map(i=>{
-    const cs=D.controls.filter(c=>(c.refs[k]||[]).includes(i));
-    const subs=D.subs.filter(s=>itemsFor(s,k).includes(i)||(k==='eu_ai_act'&&s.eu.includes(i)));
-    return {i,cs,subs}});
-  const used=rows.filter(r=>r.cs.length||r.subs.length).length;
-  $('#fwbody').innerHTML=`<h2>${esc(fw.name)}</h2><p class="mut">${used} of ${rows.length} items linked · <a href="${esc(fw.url)}">Official source</a></p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Name</th><th>Technical controls</th><th>Risk subdomains</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="item-id"><a href="${esc(itemLink(k,r.i))}">${esc(r.i)}</a></td><td>${esc(itemName(k,r.i)===r.i?'':itemName(k,r.i))}</td><td><div class="dots">${r.cs.map(c=>`<a href="#control-${esc(c.id.toLowerCase())}" title="${esc(c.name)}">${esc(c.id)}</a>`).join('')||'<span class="mut">None</span>'}</div></td><td><div class="dots">${r.subs.map(s=>`<a href="#${subSlug(s.id)}" title="${esc(s.name)}">${esc(s.id)}</a>`).join('')||'<span class="mut">None</span>'}</div></td></tr>`).join('')}</tbody></table></div>`;
+/* ---------- crosswalk ---------- */
+function crosswalk(k,i){
+  k=D.fw[k]?k:'eu_ai_act';
+  $('#cwf').innerHTML=FWS.map(f=>`<option value="${f}"${f===k?' selected':''}>${esc(SH[f])}</option>`).join('');
+  const items=Object.keys(D.fw[k].items);
+  if(!items.includes(i))i=items.find(x=>D.controls.some(c=>(c.refs[k]||[]).includes(x)))||items[0];
+  $('#cwi').innerHTML=items.map(x=>`<option value="${esc(x)}"${x===i?' selected':''}>${esc(label(k,x))}</option>`).join('');
+  const cs=D.controls.filter(c=>(c.refs[k]||[]).includes(i));
+  const subs=D.subs.map(s=>[s,itemsFor(s,k).includes(i)]).filter(x=>x[1]).map(x=>x[0]);
+  const eq=FWS.filter(f=>f!==k).map(f=>{const cnt={};cs.forEach(c=>(c.refs[f]||[]).forEach(x=>cnt[x]=(cnt[x]||0)+1));return [f,Object.entries(cnt).sort((a,b)=>b[1]-a[1])]}).filter(x=>x[1].length);
+  $('#cwout').innerHTML=`<div class="cwhead" style="--c:${col(k)}"><div class="mut" style="font-size:14px">${esc(D.fw[k].name)}</div><h2>${esc(label(k,i))}</h2><p style="margin-top:8px"><a href="${esc(lk(k,i))}">Read the official text</a></p></div>
+  ${cs.length?`<p><b>${cs.length}</b> control${cs.length>1?'s answer':' answers'} this item, linking it to <b>${eq.reduce((a,x)=>a+x[1].length,0)}</b> items in ${eq.length} other frameworks and <b>${subs.length}</b> risk area${subs.length===1?'':'s'}.</p>
+  <div class="chips" style="margin:14px 0 28px">${cs.map(c=>`<a class="chip" href="#${ctlSlug(c.id)}"><b>${esc(c.id)}</b> ${esc(c.name)}</a>`).join('')}</div>
+  <div class="cwgrid">${eq.map(([f,l])=>`<div style="--c:${col(f)}"><div class="fwh"><i></i><b>${esc(SH[f])}</b></div>${l.map(([x,n])=>`<a class="eq" href="#${cwSlug(f,x)}"><span>${esc(label(f,x))}</span><em>${n} of ${cs.length}</em><small><i style="width:${pct(n,cs.length)}%"></i></small></a>`).join('')}</div>`).join('')}
+  <div><div class="fwh"><b>Risk areas</b></div>${subs.map(s=>`<a class="eq" href="#${subSlug(s.id)}" style="--c:var(--ink)"><span><b>${esc(s.id)}</b> ${esc(s.name)}</span><em>${s.n}</em></a>`).join('')||'<p class="mut">None</p>'}</div></div>`
+  :`<p class="mut">No control in Setu answers this item yet. It is listed on the <a href="#gaps">gaps</a> page.</p>`}`;
 }
 
+/* ---------- gaps ---------- */
+function gaps(){
+  const none=[],one=[];
+  for(const k of FWS)for(const i of Object.keys(D.fw[k].items)){const n=D.controls.filter(c=>(c.refs[k]||[]).includes(i)).length;if(!n)none.push([k,i]);else if(n===1)one.push([k,i])}
+  const thin=D.subs.filter(s=>s.mDep<=2).sort((a,b)=>a.mDep-b.mDep);
+  const list=(l)=>l.map(([k,i])=>`<a class="gl" href="#${cwSlug(k,i)}" style="--c:${col(k)}"><b style="color:${col(k)}">■</b><span><b>${esc(i)}</b> ${esc(nm(k,i)===i?'':nm(k,i))}</span><em>${esc(SS[k])}</em></a>`).join('');
+  $('#gapout').innerHTML=`<div class="gap"><h3><b>${none.length}</b>clauses with no control</h3><p class="mut">${none.length?'No control references these. They need a control written or mapped.':'Every clause listed in Setu is referenced by at least one control. Coverage depth is the issue, as the next list shows.'}</p>${list(none)}</div>
+  <div class="gap"><h3><b>${one.length}</b>clauses resting on one control</h3><p class="mut">A single control carries the whole link. If it fails, the clause is uncovered.</p><div id="onelist">${list(one.slice(0,15))}</div>${one.length>15?`<div class="btnrow"><button class="btn ghost" id="onemore">Show all ${one.length}</button></div>`:''}</div>
+  <div class="gap"><h3><b>${thin.length}</b>thinly mitigated risk areas</h3><p class="mut">Two or fewer published MIT mitigations for organisations deploying AI.</p>${thin.map(s=>`<a class="gl" href="#${subSlug(s.id)}"><b>${esc(s.id)}</b><span>${esc(s.name)}</span><em>${s.mDep} for deployers · ${s.mAll} total</em></a>`).join('')}</div>`;
+  $('#onemore')?.addEventListener('click',e=>{$('#onelist').innerHTML=list(one);e.target.remove()});
+}
+
+/* ---------- controls ---------- */
 function controls(){
   const q=$('#cq').value.toLowerCase(),f=$('#cf').value;
   const l=D.controls.filter(c=>(!f||c.f===f)&&(!q||(c.id+' '+c.name+' '+c.obj).toLowerCase().includes(q)));
-  $('#cgrid').innerHTML=l.map(c=>`<a class="cc" href="#control-${esc(c.id.toLowerCase())}"><span class="top"><span>${esc(c.id)} · ${esc(D.families[c.f])}</span><span>${esc(c.type)}</span></span><b>${esc(c.name)}</b><p>${esc(c.obj)}</p><span class="fwdots">${MAPFW.map(k=>`<i style="--c:${COL[k]}" class="${(c.refs[k]||[]).length?'':'off'}" title="${esc(SHORT[k])}"></i>`).join('')}</span></a>`).join('')||'<p class="mut">No controls match.</p>';
+  $('#cgrid').innerHTML=l.map(c=>`<a class="cc" href="#${ctlSlug(c.id)}"><b>${esc(c.id)}</b><span><strong>${esc(c.name)}</strong><p>${esc(c.obj)}</p><span class="dots">${FWS.map(k=>`<i style="--c:${col(k)}" class="${(c.refs[k]||[]).length?'':'off'}" title="${esc(SH[k])}"></i>`).join('')}</span></span></a>`).join('')||'<p class="mut">No controls match this filter.</p>';
+}
+function legend(){return FWS.map(k=>`<span style="--c:${col(k)}"><i></i>${esc(SH[k])}</span>`).join('')}
+
+/* ---------- risk page ---------- */
+const CAUSE=[['entity','Caused by',['AI','Human','Other','Not coded']],['intent','Intent',['Intentional','Unintentional','Other','Not coded']],['timing','Timing',['Pre-deployment','Post-deployment','Other','Not coded']]];
+const CCOL=['var(--eu)','var(--nist)','light-dark(#8a93a3,#6b7486)','light-dark(#c9ced8,#3a4252)'];
+function causal(s){return CAUSE.map(([k,t,cats])=>{const o=s.causal?.[k]||{};const tot=cats.reduce((a,c)=>a+(o[c]||0),0)||1;
+  return `<div class="cbar"><h4>${t}</h4><div class="b">${cats.map((c,i)=>o[c]?`<span style="width:${100*o[c]/tot}%;background:${CCOL[i]}${i===3?';color:var(--ink)':''}" title="${esc(c+': '+o[c])}">${o[c]/tot>.24?esc(c)+' '+pct(o[c],tot)+'%':''}</span>`:'').join('')}</div><div class="lg">${cats.map((c,i)=>o[c]?`<span><i style="background:${CCOL[i]}"></i>${esc(c)} ${o[c]}</span>`:'').join('')}</div></div>`}).join('')}
+function risk(id){
+  const s=D.subs.find(x=>x.id===id);if(!s){location.hash='explore';return}
+  const tot=Object.values(s.tc).reduce((a,b)=>a+b,0)||1;const ctr=Object.entries(s.tc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const by=FWS.map(k=>[k,itemsFor(s,k)]).filter(x=>x[1].length);
+  $('#risk').innerHTML=`<div class="crumb noprint"><a href="#explore">Explore</a> › ${esc(s.d+'. '+DOM[s.d])}</div>
+  <div class="dhead"><div><h1><span>${esc(s.id)}</span> ${esc(s.name)}</h1><p class="lede">${esc(s.desc)}</p>
+   <div class="kpis"><div><b>${s.n}</b><span>risks in MIT's database</span></div><div><b>${Object.keys(s.tc).length}</b><span>controls mapped</span></div><div><b>${by.reduce((a,x)=>a+x[1].length,0)}</b><span>framework clauses</span></div><div><b>${s.mAll}</b><span>MIT mitigations (${s.mDep} for deployers)</span></div></div>
+   <div class="btnrow noprint"><button class="btn ghost" id="pr">Print or save as PDF</button></div></div>
+   <div>${causal(s)}</div></div>
+  <div class="two">
+   <div class="sec"><h3>Governance response</h3><dl class="kv"><dt>Risk statement</dt><dd>${esc(s.stmt)}</dd><dt>Control</dt><dd>${esc(s.ctrl)}</dd><dt>Lifecycle gate</dt><dd>${esc(s.gate)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>EU AI Act</dt><dd>${esc(s.euTxt)}</dd><dt>ISO/IEC 42001</dt><dd>${esc(s.isoTxt)}</dd><dt>NIST trustworthiness</dt><dd>${esc(s.nistc.join('; ')||'–')}</dd><dt>Note</dt><dd>${esc(s.notes)}</dd></dl></div>
+   <div class="sec"><h3>Framework clauses</h3>${by.map(([k,l])=>`<div class="fwblock" style="--c:${col(k)}"><div class="fwh"><i></i>${esc(SH[k])}</div><div class="chips">${l.map(i=>`<a class="chip" style="--c:${col(k)}" href="#${cwSlug(k,i)}"><b>${esc(i)}</b>${nm(k,i)===i?'':' '+esc(nm(k,i))}</a>`).join('')}</div></div>`).join('')}</div>
+  </div>
+  <div class="two">
+   <div class="sec"><h3>Controls, by share of this risk area</h3>${ctr.map(([c,v])=>`<a class="row" href="#${ctlSlug(c)}"><b>${esc(c)}</b><span>${esc(CT[c]?.name)}<span class="bar"><i style="width:${(100*v/ctr[0][1]).toFixed(0)}%"></i></span></span><em>${pct(v,tot)}%</em></a>`).join('')}</div>
+   <div class="sec"><h3>MIT mitigations</h3><div class="tabs noprint" role="group" aria-label="Actor"><button id="rdep" aria-pressed="true">Deployers</button><button id="rall" aria-pressed="false">All actors</button></div><div id="rmit"><p class="mut">Loading…</p></div></div>
+  </div>`;
+  const pr=$('#pr');if(window.self!==window.top)pr.textContent='Print (open the site directly)';pr.onclick=()=>{try{window.print()}catch(e){}};
+  let dep=true,lim=10;const draw=()=>{if(!M)return;const l=M.filter(m=>m[1]===s.id&&(!dep||m[3]==='Deployer'));
+    $('#rmit').innerHTML=(l.slice(0,lim).map(m=>`<div class="mit"><div>${esc(m[2])}</div><small>${esc(m[0])} · ${esc(m[3])} · ${esc(m[4])}</small></div>`).join('')||'<p class="mut">None for this filter.</p>')+(l.length>lim?`<div class="btnrow noprint"><button class="btn ghost" id="rmore">Show all ${l.length}</button></div>`:'');
+    $('#rmore')?.addEventListener('click',()=>{lim=1e4;draw()})};
+  $('#rdep').onclick=()=>{dep=true;lim=10;$('#rdep').setAttribute('aria-pressed','true');$('#rall').setAttribute('aria-pressed','false');draw()};
+  $('#rall').onclick=()=>{dep=false;lim=10;$('#rall').setAttribute('aria-pressed','true');$('#rdep').setAttribute('aria-pressed','false');draw()};
+  risk.redraw=draw;draw();
 }
 function control(id){
   const c=D.controls.find(x=>x.id.toLowerCase()===id);if(!c){location.hash='controls';return}
-  const subs=D.subs.map(s=>[s,s.tc[c.id]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
-  const mx=subs[0]?.[1]||1;
+  const subs=D.subs.map(s=>[s,s.tc[c.id]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const mx=subs[0]?.[1]||1;
   $('#control').innerHTML=`<div class="crumb"><a href="#controls">Controls</a> › ${esc(D.families[c.f])}</div>
-  <div class="rhead" style="border-color:var(--blue)"><h1>${esc(c.id)} ${esc(c.name)}</h1><p style="max-width:75ch;margin:10px 0 0">${esc(c.obj)}</p>
-  <p class="mut" style="margin:8px 0 0">${esc(c.type)} · ${esc(c.life.join(', '))}${c.owners.length?' · Owners: '+esc(c.owners.join(', ')):''}</p></div>
-  <div class="grid2">
-   <div class="card"><h3>How it works</h3><p>${esc(c.sum)}</p>${c.steps.length?`<ol>${c.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}${c.tools.length?`<h3 style="margin-top:18px">Open-source tools</h3>${c.tools.map(t=>`<div class="mit"><div class="m1"><a href="${esc(t.url)}">${esc(t.name)}</a></div><div class="m2">${esc(t.what)}</div></div>`).join('')}`:''}</div>
-   <div class="card"><h3>Framework references</h3>${D.fwOrder.filter(k=>(c.refs[k]||[]).length).map(k=>`<div class="fwrow"><h4><i style="background:${COL[k]}"></i>${esc(D.fw[k].name)}</h4><div class="chips">${c.refs[k].map(i=>`<a class="chip" style="--c:${COL[k]}" href="${esc(itemLink(k,i))}">${esc(i===itemName(k,i)?i:i+' '+itemName(k,i))}</a>`).join('')}</div></div>`).join('')||'<p class="mut">No framework references.</p>'}</div>
-  </div>
-  <div class="card" style="margin-top:28px"><h3>Risk subdomains it addresses</h3>${subs.map(([s,v])=>`<a class="ctl" href="#${subSlug(s.id)}"><b>${esc(s.id)}</b><span>${esc(s.name)}<span class="bar"><i style="width:${(100*v/mx).toFixed(0)}%;background:var(--red)"></i></span></span><span class="n">${v}</span></a>`).join('')||'<p class="mut">Not mapped to any MIT risk.</p>'}</div>`;
+  <div class="dhead"><div><h1><span>${esc(c.id)}</span> ${esc(c.name)}</h1><p class="lede">${esc(c.obj)}</p><p class="mut" style="margin-top:10px">${esc(c.type[0].toUpperCase()+c.type.slice(1))} control · ${esc(c.life.join(', '))}${c.owners.length?' · '+esc(c.owners.join(', ')):''}</p></div>
+  <div><p>${esc(c.sum)}</p>${c.steps.length?`<ol style="margin:12px 0 0;padding-left:20px">${c.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}</div></div>
+  <div class="two"><div class="sec"><h3>Framework clauses it supports</h3>${FWS.filter(k=>(c.refs[k]||[]).length).map(k=>`<div class="fwblock" style="--c:${col(k)}"><div class="fwh"><i></i>${esc(SH[k])}</div><div class="chips">${c.refs[k].map(i=>`<a class="chip" style="--c:${col(k)}" href="#${cwSlug(k,i)}"><b>${esc(i)}</b>${nm(k,i)===i?'':' '+esc(nm(k,i))}</a>`).join('')}</div></div>`).join('')||'<p class="mut">None.</p>'}
+  ${c.tools.length?`<h3 style="margin-top:28px;padding-bottom:8px;border-bottom:2px solid var(--ink)">Open-source tools</h3>${c.tools.map(t=>`<div class="mit"><div><a href="${esc(t.url)}">${esc(t.name)}</a></div><small>${esc(t.what)}</small></div>`).join('')}`:''}</div>
+  <div class="sec"><h3>Risk areas it addresses</h3>${subs.map(([s,v])=>`<a class="row" href="#${subSlug(s.id)}"><b>${esc(s.id)}</b><span>${esc(s.name)}<span class="bar"><i style="width:${(100*v/mx).toFixed(0)}%"></i></span></span><em>${v}</em></a>`).join('')||'<p class="mut">Not mapped to an MIT risk.</p>'}</div></div>`;
 }
 
+/* ---------- mitigations ---------- */
 let mlim=50;
-function mits(){
-  if(!M)return;
-  const q=$('#mq').value.toLowerCase(),s=$('#ms').value,a=$('#ma').value;
+function mits(){if(!M)return;const q=$('#mq').value.toLowerCase(),s=$('#ms').value,a=$('#ma').value;
   const l=M.filter(m=>(!s||m[1]===s)&&(!a||m[3]===a)&&(!q||(m[0]+' '+m[2]+' '+m[9]).toLowerCase().includes(q)));
-  $('#mcount').textContent=`${l.length.toLocaleString('en-GB')} of ${M.length.toLocaleString('en-GB')} mitigations`;
-  $('#mt tbody').innerHTML=l.slice(0,mlim).map(m=>`<tr><td class="item-id">${esc(m[0].split('_')[0])}</td><td><b>${esc(m[2])}</b><div class="mut" style="font-size:14px">${esc(m[9])}</div></td><td>${esc(m[1])}</td><td>${esc(m[3])}</td><td>${esc(m[4])}</td><td style="font-size:14px">${m[8]?`<a href="${esc(m[8])}">${esc(m[7])}</a>`:esc(m[7])}</td></tr>`).join('');
-  $('#mmore').hidden=l.length<=mlim;mits.rows=l;
-}
+  $('#mcount').textContent=`${n0(l.length)} of ${n0(M.length)} mitigations`;
+  $('#mt tbody').innerHTML=l.slice(0,mlim).map(m=>`<tr><td><b>${esc(m[0].split('_')[0])}</b></td><td><b>${esc(m[2])}</b><div class="mut" style="font-size:14px">${esc(m[9])}</div></td><td>${esc(m[1])}</td><td>${esc(m[3])}</td><td>${esc(m[4])}</td><td style="font-size:14px">${m[8]?`<a href="${esc(m[8])}">${esc(m[7])}</a>`:esc(m[7])}</td></tr>`).join('');
+  $('#mmore').hidden=l.length<=mlim;mits.rows=l}
 
+/* ---------- search ---------- */
+let IDX=[];
+function buildIndex(){
+  IDX=[...D.subs.map(s=>({k:'Risk '+s.id,t:s.name,h:subSlug(s.id),s:(s.id+' '+s.name).toLowerCase()})),
+   ...D.controls.map(c=>({k:c.id,t:c.name,h:ctlSlug(c.id),s:(c.id+' '+c.name).toLowerCase()})),
+   ...FWS.flatMap(k=>Object.keys(D.fw[k].items).map(i=>({k:SS[k],t:label(k,i),h:cwSlug(k,i),s:(SH[k]+' '+label(k,i)).toLowerCase()})))];
+}
+function search(){const q=$('#q').value.trim().toLowerCase(),ul=$('#qr');if(q.length<2){ul.classList.remove('on');ul.innerHTML='';return}
+  const terms=q.split(/\s+/);const r=IDX.filter(x=>terms.every(t=>x.s.includes(t))).slice(0,12);
+  ul.innerHTML=r.map((x,i)=>`<li><a href="#${x.h}" class="${i?'':'act'}"><small>${esc(x.k)}</small><span>${esc(x.t)}</span></a></li>`).join('')||'<li class="mut" style="padding:10px">No match. Try an article number, a control ID or a risk name.</li>';ul.classList.add('on')}
+
+/* ---------- routing ---------- */
 function route(){
-  const h=location.hash.slice(1)||'map';
-  let v='map';
+  const h=decodeURIComponent(location.hash.slice(1))||'explore';let v='explore';
   if(h.startsWith('risk-')){v='risk';risk(h.slice(5).replace('-','.'))}
-  else if(h==='frameworks'||h.startsWith('fw-')){v='frameworks';frameworks(h.startsWith('fw-')?fwKey(h.slice(3)):'')}
   else if(h.startsWith('control-')){v='control';control(h.slice(8))}
-  else if(['controls','mitigations','about','map'].includes(h))v=h;
-  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
-  const tab={risk:'map',control:'controls'}[v]||v;
-  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+tab?'page':'false'));
-  if(v==='map')drawMetro();
-  window.scrollTo(0,0);
+  else if(h==='crosswalk'||h.startsWith('cw-')){v='crosswalk';let k='eu_ai_act',i='';
+    if(h.startsWith('cw-')){const [a,b]=h.slice(3).split('--');k=FWS.find(f=>norm(f)===a)||k;if(b)i=Object.keys(D.fw[k].items).find(x=>norm(x)===b)||''}
+    crosswalk(k,i)}
+  else if(['explore','matrix','gaps','controls','mitigations','sources'].includes(h))v=h;
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  const tab={risk:'explore',control:'controls'}[v]||v;
+  $$('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+tab?'page':'false'));
+  if(v==='explore')drawSankey();
+  $('#qr').classList.remove('on');window.scrollTo(0,0);
 }
 
 async function boot(){
   D=await (await fetch('data.json')).json();
-  D.controls.forEach(c=>CT[c.id]=c);
-  figs();doms();
+  D.controls.forEach(c=>CT[c.id]=c);FWS=D.fwOrder;BASE=flows(null);
+  $('#sklegend').innerHTML=Object.entries({EU:'EU',NIST:'NIST',ISO:'ISO',OWASP:'OWASP',MITRE:'MITRE'}).map(([f,t])=>`<span style="--c:${FAM[f]}"><i></i>${t}</span>`).join('');
+  $('#clegend').innerHTML=legend();
+  $('#d1').innerHTML='<option value="">Choose a risk area</option>'+D.subs.map(s=>`<option value="${esc(s.id)}">${esc(s.id+' '+s.name)}</option>`).join('');
+  $('#d2').innerHTML='<option value="">Choose a framework</option>'+FWS.map(k=>`<option value="${k}">${esc(SH[k])}</option>`).join('');
+  $('#d3').innerHTML='<option value="">Choose a control</option>'+Object.entries(D.families).map(([f,n])=>`<optgroup label="${esc(n)}">${D.controls.filter(c=>c.f===f).map(c=>`<option value="${esc(c.id)}">${esc(c.id+' '+c.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#d1').onchange=e=>{if(e.target.value)location.hash=subSlug(e.target.value)};
+  $('#d2').onchange=e=>{if(e.target.value)location.hash='cw-'+norm(e.target.value)};
+  $('#d3').onchange=e=>{if(e.target.value)location.hash=ctlSlug(e.target.value)};
+  const sk=$('#sk');
+  sk.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)select(g.dataset.t,g.dataset.id)});
+  sk.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(g.dataset.t,g.dataset.id)}});
+  $('#mxF').onclick=()=>{MXMODE='fw';MXSEL=null;$('#mxF').setAttribute('aria-pressed','true');$('#mxC').setAttribute('aria-pressed','false');matrix()};
+  $('#mxC').onclick=()=>{MXMODE='fam';MXSEL=null;$('#mxC').setAttribute('aria-pressed','true');$('#mxF').setAttribute('aria-pressed','false');matrix()};
+  $('#mx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MXSEL=[b.dataset.s,b.dataset.c];matrix();$('#mxd').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  $('#cwf').onchange=e=>location.hash='cw-'+norm(e.target.value);
+  $('#cwi').onchange=e=>location.hash=cwSlug($('#cwf').value,e.target.value);
   $('#cf').innerHTML='<option value="">All families</option>'+Object.entries(D.families).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('');
-  $('#ms').innerHTML='<option value="">All subdomains</option>'+D.subs.map(s=>`<option value="${esc(s.id)}">${esc(s.id+' '+s.name)}</option>`).join('');
-  $('#ma').innerHTML='<option value="">All actors</option>';
-  $('#cq').oninput=controls;$('#cf').onchange=controls;controls();
+  $('#cq').oninput=controls;$('#cf').onchange=controls;
+  $('#ms').innerHTML='<option value="">All risk areas</option>'+D.subs.map(s=>`<option value="${esc(s.id)}">${esc(s.id+' '+s.name)}</option>`).join('');
+  buildIndex();
+  const q=$('#q');q.addEventListener('input',search);
+  q.addEventListener('keydown',e=>{const a=$$('#qr a');let i=a.findIndex(x=>x.classList.contains('act'));
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();a[i]?.classList.remove('act');i=(i+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[i]?.classList.add('act')}
+    else if(e.key==='Enter'&&a[i]){location.hash=a[i].getAttribute('href').slice(1);q.value='';search();q.blur()}
+    else if(e.key==='Escape'){q.value='';search()}});
+  $('#qr').addEventListener('click',()=>{q.value='';search()});
+  addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){e.preventDefault();q.focus()}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('#qr').classList.remove('on')});
+  matrix();gaps();controls();panel();
   addEventListener('hashchange',route);route();
-  const ro=new ResizeObserver(()=>{if($('#v-map').classList.contains('on'))drawMetro()});ro.observe($('#metro').parentElement);
-  const r=await fetch('mitigations.json');const t=await r.text();M=JSON.parse(t);
-  const actors=[...new Set(M.map(m=>m[3]))].filter(Boolean).sort();
-  $('#ma').innerHTML='<option value="">All actors</option>'+actors.map(a=>`<option>${esc(a)}</option>`).join('');
+  let rw=0;const ro=new ResizeObserver(()=>{const w=$('#skwrap').clientWidth;if(w!==rw&&$('#v-explore').classList.contains('on')){rw=w;drawSankey()}});ro.observe($('#skwrap'));
+  const r=await fetch('mitigations.json');M=JSON.parse(await r.text());
+  $('#ma').innerHTML='<option value="">All actors</option>'+[...new Set(M.map(m=>m[3]))].filter(Boolean).sort().map(a=>`<option>${esc(a)}</option>`).join('');
   $('#mq').oninput=()=>{mlim=50;mits()};$('#ms').onchange=()=>{mlim=50;mits()};$('#ma').onchange=()=>{mlim=50;mits()};
-  $('#mmore').onclick=()=>{mlim+=100;mits()};
-  mits();if(risk.redraw&&$('#v-risk').classList.contains('on'))risk.redraw();
-  addEventListener('claude:export',e=>e.detail.setRows('#mt',(mits.rows||M).map(m=>({ID:m[0],Mitigation:m[2],Definition:m[9],Subdomain:m[1],Actor:m[3],Stage:m[4],Source:m[7]}))));
+  $('#mmore').onclick=()=>{mlim+=100;mits()};mits();
+  if($('#v-risk').classList.contains('on'))risk.redraw?.();
+  addEventListener('claude:export',e=>e.detail.setRows('#mt',(mits.rows||M).map(m=>({ID:m[0],Mitigation:m[2],Definition:m[9],'Risk area':m[1],Actor:m[3],Stage:m[4],Source:m[7]}))));
 }
-boot().catch(err=>{$('#figs').innerHTML='<p class="mut">Could not load data: '+esc(err.message)+'</p>'});
+boot().catch(err=>{$('#panel').textContent='Could not load data: '+err.message});
 }
 </script>
 </body>
