@@ -5,7 +5,7 @@
 
 An interactive crosswalk of the [MIT AI Risk Repository](https://airisk.mit.edu/) to the frameworks that govern AI: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, the OWASP LLM, Agentic and ML Top 10s, OWASP AI Exchange and MITRE ATLAS.
 
-**Live site:** https://dhruv29.github.io/setu/
+**Live site:** https://dhruv29.github.io/Setu/
 
 ## What's in it
 
