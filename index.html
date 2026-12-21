@@ -263,8 +263,8 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 <p class="lede">Setu is organised the way ServiceNow Integrated Risk Management and AI Control Tower organise AI risk: risks, controls, framework citations and AI systems. Here is one way to put it to work, first as a shared library, then per AI system.</p>
 <ol class="steps">
 <li><b>Build the risk library</b><p>Create a risk statement for each risk area that applies to you, starting from the risk statement on its Setu risk summary. Keep the MIT ID, such as 2.2, in the name or a tag so reports line up with MIT's taxonomy.</p></li>
-<li><b>Create control objectives</b><p>Use the control families as groupings and the controls as control objectives, or map them to the control objectives you already have.</p></li>
-<li><b>Link clauses once, satisfy many</b><p>Open a control in Setu to see the EU AI Act, NIST AI RMF and ISO/IEC 42001 clauses it supports, then link its control objective to those citations in your authority documents. One control then carries evidence for every framework it maps to.</p></li>
+<li><b>Map to the content you already have</b><p>ServiceNow ships the EU AI Act as a content pack, with its own citations and control objectives. Map Setu's controls onto those instead of creating duplicates, and add new control objectives only where Setu shows a control the pack does not cover. Check which other frameworks your instance already has before importing anything.</p></li>
+<li><b>Link clauses once, satisfy many</b><p>For frameworks not in your instance, such as OWASP or MITRE ATLAS, import them as authority documents. Then open a control in Setu to see every clause it supports, and link its control objective to those citations alongside the EU AI Act ones from the content pack. One control then carries evidence for every framework it maps to.</p></li>
 <li><b>Scope assessments by lifecycle</b><p>Each risk summary shows whether its risks mostly arise before or after deployment. Put pre-deployment risks into the intake and impact assessment for new AI systems, and post-deployment risks into monitoring and periodic reassessment.</p></li>
 <li><b>Turn gaps into backlog</b><p>Clauses resting on a single control and thinly mitigated risk areas on the <a href="#gaps">Gaps</a> page make a ready list of improvements.</p></li>
 </ol>
@@ -272,8 +272,8 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 <div class="scroll"><table class="stack"><thead><tr><th>In Setu</th><th>In ServiceNow</th></tr></thead><tbody>
 <tr><td>Risk area (MIT ID)</td><td>Risk statement in the risk library</td></tr>
 <tr><td>Control family</td><td>Grouping of control objectives, or a policy</td></tr>
-<tr><td>Control</td><td>Control objective</td></tr>
-<tr><td>Framework clause</td><td>Citation in an authority document</td></tr>
+<tr><td>Control</td><td>Control objective, mapped to the content pack's own where one exists</td></tr>
+<tr><td>Framework clause</td><td>Citation in an authority document. EU AI Act citations come from ServiceNow's content pack; import the others</td></tr>
 <tr><td>Lifecycle gate</td><td>Assessment stage for an AI system</td></tr>
 <tr><td>Owner role</td><td>Risk or control owner</td></tr>
 </tbody></table></div>
