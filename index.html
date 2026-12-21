@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setu AI risk crosswalk</title>
-<meta name="claude:search" content="Setu is an AI risk and compliance crosswalk that traces MIT's 24 AI risk areas through 13 control families to nine frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP and MITRE ATLAS. It opens on an interactive flow diagram, with a coverage heatmap, clause-to-clause lookup, gap finder, search, and printable one-page risk summaries. Also called an AI governance controls matrix or regulatory mapping tool.">
+<meta name="claude:search" content="Setu is an AI risk and compliance crosswalk that traces MIT's 24 AI risk areas through 13 control families to nine frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP and MITRE ATLAS. It opens on an interactive flow diagram, with a coverage heatmap, clause-to-clause lookup, gap finder, search, printable one-page risk summaries and a guide to using it with ServiceNow. Also called an AI governance controls matrix or regulatory mapping tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ header{z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
 .brand b{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .brand span{font-size:14px;color:var(--mut)}
-.srch{position:relative;flex:1 1 220px;max-width:420px}
+.srch{position:relative;flex:1 1 200px;max-width:340px}
 .srch input{width:100%;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px;font-size:16px}
 .srch ul{position:absolute;left:0;right:0;top:48px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-height:60vh;overflow:auto;display:none}
 .srch ul.on{display:block}
@@ -56,7 +56,7 @@ nav a[aria-current=page]{border-color:var(--ink);font-weight:700}
 <header><div class="hd">
 <a class="brand" href="#explore"><b>Setu</b><span>AI risk crosswalk</span></a>
 <div class="srch"><input id="q" type="search" autocomplete="off" placeholder="Search risks, controls, clauses (press /)" aria-label="Search risks, controls and framework clauses"><ul id="qr" role="listbox"></ul></div>
-<nav id="nav"><a href="#explore">Explore</a><a href="#matrix">Matrix</a><a href="#crosswalk">Crosswalk</a><a href="#gaps">Gaps</a><a href="#controls">Controls</a><a href="#mitigations">Mitigations</a><a href="#sources">Sources</a></nav>
+<nav id="nav"><a href="#explore">Explore</a><a href="#matrix">Matrix</a><a href="#crosswalk">Crosswalk</a><a href="#gaps">Gaps</a><a href="#controls">Controls</a><a href="#mitigations">Mitigations</a><a href="#servicenow">ServiceNow</a><a href="#sources">Sources</a></nav>
 </div></header>
 
 <style>
@@ -251,7 +251,36 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .prose{max-width:72ch}.prose h2{margin:32px 0 10px}.prose li{margin:8px 0}.prose p{margin:10px 0}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </style>
-<section class="view band" id="v-sources"><div class="wrap prose">
+<style>
+.steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(st);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.steps b{font-size:18px}
+.steps p{color:var(--mut);margin:0}
+</style>
+<section class="view band" id="v-servicenow"><div class="wrap"><div class="prose">
+<h1>Using Setu with ServiceNow</h1>
+<p class="lede">Setu is organised the way ServiceNow Integrated Risk Management and AI Control Tower organise AI risk: risks, controls, framework citations and AI systems. Here is one way to put it to work.</p>
+<ol class="steps">
+<li><b>Build the risk library</b><p>Create a risk statement for each risk area that applies to you, starting from the risk statement on its Setu risk summary. Keep the MIT ID, such as 2.2, in the name or a tag so reports line up with MIT's taxonomy.</p></li>
+<li><b>Create control objectives</b><p>Use the control families as groupings and the controls as control objectives, or map them to the control objectives you already have.</p></li>
+<li><b>Link clauses once, satisfy many</b><p>Open a control in Setu to see the EU AI Act, NIST AI RMF and ISO/IEC 42001 clauses it supports, then link its control objective to those citations in your authority documents. One control then carries evidence for every framework it maps to.</p></li>
+<li><b>Scope assessments by lifecycle</b><p>Each risk summary shows whether its risks mostly arise before or after deployment. Put pre-deployment risks into the intake and impact assessment for new AI systems, and post-deployment risks into monitoring and periodic reassessment.</p></li>
+<li><b>Turn gaps into backlog</b><p>Clauses resting on a single control and thinly mitigated risk areas on the <a href="#gaps">Gaps</a> page make a ready list of improvements.</p></li>
+</ol>
+<h2>How Setu maps to ServiceNow records</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>In Setu</th><th>In ServiceNow</th></tr></thead><tbody>
+<tr><td>Risk area (MIT ID)</td><td>Risk statement in the risk library</td></tr>
+<tr><td>Control family</td><td>Grouping of control objectives, or a policy</td></tr>
+<tr><td>Control</td><td>Control objective</td></tr>
+<tr><td>Framework clause</td><td>Citation in an authority document</td></tr>
+<tr><td>Lifecycle gate</td><td>Assessment stage for an AI system</td></tr>
+<tr><td>Owner role</td><td>Risk or control owner</td></tr>
+</tbody></table></div>
+<p class="note">Setu is not affiliated with ServiceNow. Record and module names vary by release and configuration, so check them with your platform team.</p>
+</div></div></section>
+
+<section class="view band" id="v-sources"><div class="wrap"><div class="prose">
 <h1>Sources</h1>
 <p>Setu is built from the following published sources.</p>
 <ul>
@@ -266,7 +295,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </ul>
 <h2>Reading it</h2>
 <p>Mappings between risks, controls and clauses are a starting point for analysis. Some were produced with AI assistance; check each against the official text before relying on it. Nothing here is legal advice.</p>
-</div></section>
+</div></div></section>
 </main>
 <footer class="band"><div class="wrap">Setu (सेतु, "bridge"). A personal project, not affiliated with MIT, the framework publishers, ServiceNow or any employer. Data CC BY 4.0. <a href="https://github.com/dhruv29/Setu">Source on GitHub</a></div></footer>
 
@@ -485,7 +514,7 @@ function risk(id){
    <div class="btnrow noprint"><button class="btn ghost" id="pr">Print or save as PDF</button></div></div>
    <div>${causal(s)}</div></div>
   <div class="two">
-   <div class="sec"><h3>Governance response</h3><dl class="kv"><dt>Risk statement</dt><dd>${esc(s.stmt)}</dd><dt>Control</dt><dd>${esc(s.ctrl)}</dd><dt>Lifecycle gate</dt><dd>${esc(s.gate)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>EU AI Act</dt><dd>${esc(s.euTxt)}</dd><dt>ISO/IEC 42001</dt><dd>${esc(s.isoTxt)}</dd><dt>NIST trustworthiness</dt><dd>${esc(s.nistc.join('; ')||'–')}</dd><dt>Note</dt><dd>${esc(s.notes)}</dd></dl></div>
+   <div class="sec"><h3>Governance response</h3><p class="mut noprint" style="font-size:14px;margin:6px 0 2px"><a href="#servicenow">Using this in ServiceNow</a></p><dl class="kv"><dt>Risk statement</dt><dd>${esc(s.stmt)}</dd><dt>Control</dt><dd>${esc(s.ctrl)}</dd><dt>Lifecycle gate</dt><dd>${esc(s.gate)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>EU AI Act</dt><dd>${esc(s.euTxt)}</dd><dt>ISO/IEC 42001</dt><dd>${esc(s.isoTxt)}</dd><dt>NIST trustworthiness</dt><dd>${esc(s.nistc.join('; ')||'–')}</dd><dt>Note</dt><dd>${esc(s.notes)}</dd></dl></div>
    <div class="sec"><h3>Framework clauses</h3>${by.map(([k,l])=>`<div class="fwblock" style="--c:${col(k)}"><div class="fwh"><i></i>${esc(SH[k])}</div><div class="chips">${l.map(i=>`<a class="chip" style="--c:${col(k)}" href="#${cwSlug(k,i)}"><b>${esc(i)}</b>${nm(k,i)===i?'':' '+esc(nm(k,i))}</a>`).join('')}</div></div>`).join('')}</div>
   </div>
   <div class="two">
@@ -538,7 +567,7 @@ function route(){
   else if(h==='crosswalk'||h.startsWith('cw-')){v='crosswalk';let k='eu_ai_act',i='';
     if(h.startsWith('cw-')){const [a,b]=h.slice(3).split('--');k=FWS.find(f=>norm(f)===a)||k;if(b)i=Object.keys(D.fw[k].items).find(x=>norm(x)===b)||''}
     crosswalk(k,i)}
-  else if(['explore','matrix','gaps','controls','mitigations','sources'].includes(h))v=h;
+  else if(['explore','matrix','gaps','controls','mitigations','servicenow','sources'].includes(h))v=h;
   $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   const tab={risk:'explore',control:'controls'}[v]||v;
   $$('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+tab?'page':'false'));
