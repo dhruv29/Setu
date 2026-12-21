@@ -238,6 +238,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <section class="view band" id="v-risk"><div class="wrap" id="risk"></div></section>
 <section class="view band" id="v-control"><div class="wrap" id="control"></div></section>
 
+<section class="view band" id="v-classification"><div class="wrap" id="classification"></div></section>
 <section class="view band" id="v-mitigations"><div class="wrap">
 <h1>MIT mitigations</h1>
 <p class="lede">2,206 mitigations from MIT's AI Risk Mitigation Repository, each coded to a risk area, the actor who implements it and a lifecycle stage.</p>
@@ -307,6 +308,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 <li><a href="https://airisk.mit.edu/ai-risk-mitigations">MIT AI Risk Mitigation Repository</a>, MIT FutureTech (2026). CC BY 4.0.</li>
 <li><a href="https://airiskrepo.com/">airiskrepo.com</a>. CC BY 4.0.</li>
 <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EU AI Act</a>, Regulation (EU) 2024/1689.</li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/library/draft-commission-guidelines-classification-high-risk-ai-systems">Draft Commission guidelines on the classification of high-risk AI systems</a> under Article 6 of the EU AI Act, May 2026.</li>
 <li><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST AI Risk Management Framework 1.0</a> and <a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1</a>.</li>
 <li><a href="https://www.iso.org/standard/81230.html">ISO/IEC 42001:2023</a>, Annex A.</li>
 <li><a href="https://genai.owasp.org/">OWASP GenAI Security Project</a> (LLM Top 10 2026 edition, Agentic Top 10 2026), <a href="https://mltop10.info/">OWASP ML Top 10</a> and <a href="https://owaspai.org/">OWASP AI Exchange</a>.</li>
@@ -491,7 +493,7 @@ function crosswalk(k,i){
   const cs=D.controls.filter(c=>(c.refs[k]||[]).includes(i));
   const subs=D.subs.map(s=>[s,itemsFor(s,k).includes(i)]).filter(x=>x[1]).map(x=>x[0]);
   const eq=FWS.filter(f=>f!==k).map(f=>{const cnt={};cs.forEach(c=>(c.refs[f]||[]).forEach(x=>cnt[x]=(cnt[x]||0)+1));return [f,Object.entries(cnt).sort((a,b)=>b[1]-a[1])]}).filter(x=>x[1].length);
-  $('#cwout').innerHTML=`<div class="cwhead" style="--c:${col(k)}"><div class="mut" style="font-size:14px">${esc(D.fw[k].name)}</div><h2>${esc(label(k,i))}</h2><p style="margin-top:8px"><a href="${esc(lk(k,i))}">Read the official text</a></p></div>
+  $('#cwout').innerHTML=`<div class="cwhead" style="--c:${col(k)}"><div class="mut" style="font-size:14px">${esc(D.fw[k].name)}</div><h2>${esc(label(k,i))}</h2><p style="margin-top:8px"><a href="${esc(lk(k,i))}">Read the official text</a>${D.regRisks&&k==='eu_ai_act'&&D.regRisks.refs.includes(i)?` · <a href="#classification">Related risk: ${esc(D.regRisks.name)}</a>`:''}</p></div>
   ${cs.length?`<p><b>${cs.length}</b> control${cs.length>1?'s answer':' answers'} this item, linking it to <b>${eq.reduce((a,x)=>a+x[1].length,0)}</b> items in ${eq.length} other frameworks and <b>${subs.length}</b> risk area${subs.length===1?'':'s'}.</p>
   <div class="chips" style="margin:14px 0 28px">${cs.map(c=>`<a class="chip" href="#${ctlSlug(c.id)}"><b>${esc(c.id)}</b> ${esc(c.name)}</a>`).join('')}</div>
   <div class="cwgrid">${eq.map(([f,l])=>`<div style="--c:${col(f)}"><div class="fwh"><i></i><b>${esc(SH[f])}</b></div>${l.map(([x,n])=>`<a class="eq" href="#${cwSlug(f,x)}"><span>${esc(label(f,x))}</span><em>${n} of ${cs.length}</em><small><i style="width:${pct(n,cs.length)}%"></i></small></a>`).join('')}</div>`).join('')}
@@ -534,7 +536,7 @@ function risk(id){
    <div class="btnrow noprint"><button class="btn ghost" id="pr">Print or save as PDF</button></div></div>
    <div>${causal(s)}</div></div>
   <div class="two">
-   <div class="sec"><h3>Governance response</h3><p class="mut noprint" style="font-size:14px;margin:6px 0 2px"><a href="#servicenow">Using this in ServiceNow</a></p><dl class="kv"><dt>Risk statement</dt><dd>${esc(s.stmt)}</dd><dt>Control</dt><dd>${esc(s.ctrl)}</dd><dt>Lifecycle gate</dt><dd>${esc(s.gate)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>EU AI Act</dt><dd>${esc(s.euTxt)}</dd><dt>ISO/IEC 42001</dt><dd>${esc(s.isoTxt)}</dd><dt>NIST trustworthiness</dt><dd>${esc(s.nistc.join('; ')||'–')}</dd><dt>Note</dt><dd>${esc(s.notes)}</dd></dl></div>
+   <div class="sec"><h3>Governance response</h3><p class="mut noprint" style="font-size:14px;margin:6px 0 2px"><a href="#servicenow">Using this in ServiceNow</a></p><dl class="kv"><dt>Risk statement</dt><dd>${esc(s.stmt)}</dd><dt>Control</dt><dd>${esc(s.ctrl)}</dd><dt>Lifecycle gate</dt><dd>${esc(s.gate)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>EU AI Act</dt><dd>${esc(s.euTxt)}</dd><dt>ISO/IEC 42001</dt><dd>${esc(s.isoTxt)}</dd><dt>NIST trustworthiness</dt><dd>${esc(s.nistc.join('; ')||'–')}</dd><dt>Note</dt><dd>${esc(s.notes)}</dd>${D.regRisks&&D.regRisks.home===s.id?`<dt>Related</dt><dd><a href="#classification">${esc(D.regRisks.id+' '+D.regRisks.name)}</a> (EU AI Act, a Setu addition)</dd>`:''}</dl></div>
    <div class="sec"><h3>Framework clauses</h3>${by.map(([k,l])=>`<div class="fwblock" style="--c:${col(k)}"><div class="fwh"><i></i>${esc(SH[k])}</div><div class="chips">${l.map(i=>`<a class="chip" style="--c:${col(k)}" href="#${cwSlug(k,i)}"><b>${esc(i)}</b>${nm(k,i)===i?'':' '+esc(nm(k,i))}</a>`).join('')}</div></div>`).join('')}</div>
   </div>
   <div class="two">
@@ -572,6 +574,7 @@ function mits(){if(!M)return;const q=$('#mq').value.toLowerCase(),s=$('#ms').val
 let IDX=[];
 function buildIndex(){
   IDX=[...D.subs.map(s=>({k:'Risk '+s.id,t:s.name,h:subSlug(s.id),s:(s.id+' '+s.name).toLowerCase()})),
+   ...(D.regRisks?[{k:D.regRisks.id,t:D.regRisks.name,h:'classification',s:(D.regRisks.id+' '+D.regRisks.name+' article 6 annex iii high-risk classification').toLowerCase()}]:[]),
    ...D.controls.map(c=>({k:c.id,t:c.name,h:ctlSlug(c.id),s:(c.id+' '+c.name).toLowerCase()})),
    ...FWS.flatMap(k=>Object.keys(D.fw[k].items).map(i=>({k:SS[k],t:label(k,i),h:cwSlug(k,i),s:(SH[k]+' '+label(k,i)).toLowerCase()})))];
 }
@@ -579,6 +582,17 @@ function search(){const q=$('#q').value.trim().toLowerCase(),ul=$('#qr');if(q.le
   const terms=q.split(/\s+/);const r=IDX.filter(x=>terms.every(t=>x.s.includes(t))).slice(0,12);
   ul.innerHTML=r.map((x,i)=>`<li><a href="#${x.h}" class="${i?'':'act'}"><small>${esc(x.k)}</small><span>${esc(x.t)}</span></a></li>`).join('')||'<li class="mut" style="padding:10px">No match. Try an article number, a control ID or a risk name.</li>';ul.classList.add('on')}
 
+/* ---------- regulatory addition: EU AI Act classification ---------- */
+function classification(){
+  const r=D.regRisks;if(!r){location.hash='explore';return}
+  const home=D.subs.find(x=>x.id===r.home);
+  $('#classification').innerHTML=`<div class="crumb noprint"><a href="#${subSlug(r.home)}">${esc(r.home+' '+(home?home.name:''))}</a> › Setu addition</div>
+  <div class="dhead"><div><h1><span>${esc(r.id)}</span> ${esc(r.name)}</h1><p class="lede">${esc(r.intro)}</p>
+   <p class="mut" style="margin-top:10px">${esc(r.law)} · not part of MIT's taxonomy · ${esc(r.credit)}</p></div>
+   <div><dl class="kv"><dt>Why it matters</dt><dd>${esc(r.consequence)}</dd><dt>Control</dt><dd>${esc(r.control)}</dd><dt>Evidence</dt><dd>${esc(r.evidence)}</dd><dt>Timing</dt><dd>${esc(r.dates)}</dd></dl>
+   <div class="chips" style="margin-top:14px"><a class="chip" style="--c:${col('eu_ai_act')}" href="#${cwSlug('eu_ai_act','Art. 6')}"><b>Art. 6</b> ${esc(nm('eu_ai_act','Art. 6'))}</a>${r.controls.map(c=>`<a class="chip" href="#${ctlSlug(c)}"><b>${esc(c)}</b> ${esc(CT[c]?.name)}</a>`).join('')}</div></div></div>
+  <div class="sec"><h3>Ways it goes wrong</h3>${r.subs.map(x=>`<div class="mit" style="padding:16px 0"><div><b>${esc(x.id)}</b> <strong>${esc(x.name)}</strong></div><p style="margin:6px 0">${esc(x.how)}</p><p style="margin:6px 0"><b>Control:</b> ${esc(x.control)}</p><small>${esc(x.basis)} · ${esc(x.gate)} · ${esc(x.owner)}</small></div>`).join('')}</div>`;
+}
 /* ---------- routing ---------- */
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'explore';let v='explore';
@@ -587,9 +601,10 @@ function route(){
   else if(h==='crosswalk'||h.startsWith('cw-')){v='crosswalk';let k='eu_ai_act',i='';
     if(h.startsWith('cw-')){const [a,b]=h.slice(3).split('--');k=FWS.find(f=>norm(f)===a)||k;if(b)i=Object.keys(D.fw[k].items).find(x=>norm(x)===b)||''}
     crosswalk(k,i)}
+  else if(h==='classification'){v='classification';classification()}
   else if(['explore','matrix','gaps','controls','mitigations','servicenow','sources'].includes(h))v=h;
   $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
-  const tab={risk:'explore',control:'controls'}[v]||v;
+  const tab={risk:'explore',control:'controls',classification:'explore'}[v]||v;
   $$('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+tab?'page':'false'));
   if(v==='explore')drawSankey();
   $('#qr').classList.remove('on');window.scrollTo(0,0);
