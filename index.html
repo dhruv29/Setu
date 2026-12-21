@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setu AI risk crosswalk</title>
-<meta name="claude:search" content="Setu is an AI risk and compliance crosswalk that traces MIT's 24 AI risk areas through 13 control families to nine frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP and MITRE ATLAS. It opens on an interactive flow diagram, with a coverage heatmap, clause-to-clause lookup, gap finder, search, printable one-page risk summaries and a guide to using it with ServiceNow. Also called an AI governance controls matrix or regulatory mapping tool.">
+<meta name="claude:search" content="Setu is an AI risk and compliance crosswalk that traces MIT's 24 AI risk areas through 13 control families to ten frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP, MITRE ATLAS and CSA MAESTRO. It opens on an interactive flow diagram, with a coverage heatmap, clause-to-clause lookup, gap finder, search, printable one-page risk summaries and a guide to using it with ServiceNow. Also called an AI governance controls matrix or regulatory mapping tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#11141a);--ink:light-dark(#1d2433,#e8ebf0);--mut:light-dark(#5a6375,#9ba3b1);--line:light-dark(#dfe3ea,#283040);--panel:light-dark(#f3f5f8,#181d26);--flow:light-dark(rgba(29,36,51,.10),rgba(232,235,240,.10));--flowhi:light-dark(rgba(29,36,51,.55),rgba(232,235,240,.6));
---eu:light-dark(#257de0,#338ced);--nist:light-dark(#f47230,#e76624);--iso:light-dark(#00b894,#00a888);--owasp:light-dark(#f2a600,#d28e05);--mitre:light-dark(#ee7fac,#e24d8b);
+--eu:light-dark(#257de0,#338ced);--nist:light-dark(#f47230,#e76624);--iso:light-dark(#00b894,#00a888);--owasp:light-dark(#f2a600,#d28e05);--mitre:light-dark(#ee7fac,#e24d8b);--csa:light-dark(#7c5ce0,#9b82f0);
 --q0:light-dark(#f3f5f8,#181d26);--q1:light-dark(#cce3fd,#16305a);--q2:light-dark(#9dc8f7,#1b4a8c);--q3:light-dark(#6aabf1,#1f5fb4);--q4:light-dark(#338ced,#2a75d6);--q5:light-dark(#2370cd,#4d93ea);--q6:light-dark(#1757ac,#7db2f3);--q7:light-dark(#0e3d7e,#b6d5f8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -100,7 +100,7 @@ nav a[aria-current=page]{border-color:var(--ink);font-weight:700}
 <section class="view band" id="v-explore"><div class="wrap">
 <div class="intro">
 <div><h1>Trace any AI risk to the controls and clauses that answer it</h1>
-<p class="lede">Setu connects MIT's 24 AI risk areas to 93 controls and nine frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP and MITRE ATLAS. Select anything in the diagram to follow its path.</p></div>
+<p class="lede">Setu connects MIT's 24 AI risk areas to 93 controls and ten frameworks: the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, OWASP, MITRE ATLAS and CSA MAESTRO. Select anything in the diagram to follow its path.</p></div>
 <div class="doors">
 <div class="door"><label for="d1">Start from a risk</label><select id="d1"></select></div>
 <div class="door"><label for="d2">Start from a regulation or standard</label><select id="d2"></select></div>
@@ -109,7 +109,7 @@ nav a[aria-current=page]{border-color:var(--ink);font-weight:700}
 </div>
 <div class="stage">
 <div>
-<div class="scroll" id="skwrap"><svg id="sk" role="img" aria-label="Flow from 24 AI risk areas through 13 control families to nine frameworks"></svg></div>
+<div class="scroll" id="skwrap"><svg id="sk" role="img" aria-label="Flow from 24 AI risk areas through 13 control families to ten frameworks"></svg></div>
 <div class="legend" id="sklegend"></div>
 <p style="margin-top:14px;font-weight:600">Prefer a grid? <a href="#matrix">Open the coverage matrix</a></p>
 <p class="note">Band width is the number of MIT risk entries a control is mapped to. Where a control cites several frameworks, its weight is shared equally between them.</p>
@@ -311,6 +311,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 <li><a href="https://www.iso.org/standard/81230.html">ISO/IEC 42001:2023</a>, Annex A.</li>
 <li><a href="https://genai.owasp.org/">OWASP GenAI Security Project</a> (LLM Top 10 2026 edition, Agentic Top 10 2026), <a href="https://mltop10.info/">OWASP ML Top 10</a> and <a href="https://owaspai.org/">OWASP AI Exchange</a>.</li>
 <li><a href="https://atlas.mitre.org/">MITRE ATLAS</a>. Apache 2.0.</li>
+<li><a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro">CSA MAESTRO</a>, Cloud Security Alliance agentic AI threat modelling framework (2025).</li>
 </ul>
 <h2>Reading it</h2>
 <p>Mappings between risks, controls and clauses are a starting point for analysis. Some were produced with AI assistance; check each against the official text before relying on it. Nothing here is legal advice.</p>
@@ -322,9 +323,9 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FAM={EU:'var(--eu)',NIST:'var(--nist)',ISO:'var(--iso)',OWASP:'var(--owasp)',MITRE:'var(--mitre)'};
-const SH={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST AI RMF',nist_ai_600_1:'NIST AI 600-1',iso_42001:'ISO/IEC 42001',owasp_llm_2026:'OWASP LLM Top 10',owasp_agentic_2026:'OWASP Agentic Top 10',owasp_ml_2023:'OWASP ML Top 10',owasp_aix:'OWASP AI Exchange',mitre_atlas:'MITRE ATLAS'};
-const SS={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST RMF',nist_ai_600_1:'NIST 600-1',iso_42001:'ISO 42001',owasp_llm_2026:'OWASP LLM',owasp_agentic_2026:'OWASP Agentic',owasp_ml_2023:'OWASP ML',owasp_aix:'OWASP AIX',mitre_atlas:'MITRE ATLAS'};
+const FAM={EU:'var(--eu)',NIST:'var(--nist)',ISO:'var(--iso)',OWASP:'var(--owasp)',MITRE:'var(--mitre)',CSA:'var(--csa)'};
+const SH={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST AI RMF',nist_ai_600_1:'NIST AI 600-1',iso_42001:'ISO/IEC 42001',owasp_llm_2026:'OWASP LLM Top 10',owasp_agentic_2026:'OWASP Agentic Top 10',owasp_ml_2023:'OWASP ML Top 10',owasp_aix:'OWASP AI Exchange',mitre_atlas:'MITRE ATLAS',csa_maestro:'CSA MAESTRO'};
+const SS={eu_ai_act:'EU AI Act',nist_ai_rmf:'NIST RMF',nist_ai_600_1:'NIST 600-1',iso_42001:'ISO 42001',owasp_llm_2026:'OWASP LLM',owasp_agentic_2026:'OWASP Agentic',owasp_ml_2023:'OWASP ML',owasp_aix:'OWASP AIX',mitre_atlas:'MITRE ATLAS',csa_maestro:'CSA MAESTRO'};
 const FS={GOV:'Governance',DAT:'Data & privacy',SUP:'Supply chain',MOD:'Model development',EVL:'Evaluation & red teaming',INP:'Input controls',OUT:'Output controls',AGT:'Agents & tools',ACC:'Access & protection',RUN:'Runtime resilience',MON:'Monitoring & response',HUM:'Human oversight',SOC:'Societal & environmental'};
 const DOM={1:'Discrimination & toxicity',2:'Privacy & security',3:'Misinformation',4:'Malicious actors',5:'Human-computer interaction',6:'Socioeconomic & environmental',7:'AI system safety'};
 let D,M=null,CT={},FWS=[],TOT={},BASE,SEL=null;
@@ -597,7 +598,7 @@ function route(){
 async function boot(){
   D=await (await fetch('data.json')).json();
   D.controls.forEach(c=>CT[c.id]=c);FWS=D.fwOrder;BASE=flows(null);
-  $('#sklegend').innerHTML=Object.entries({EU:'EU',NIST:'NIST',ISO:'ISO',OWASP:'OWASP',MITRE:'MITRE'}).map(([f,t])=>`<span style="--c:${FAM[f]}"><i></i>${t}</span>`).join('');
+  $('#sklegend').innerHTML=Object.entries({EU:'EU',NIST:'NIST',ISO:'ISO',OWASP:'OWASP',MITRE:'MITRE',CSA:'CSA'}).map(([f,t])=>`<span style="--c:${FAM[f]}"><i></i>${t}</span>`).join('');
   $('#clegend').innerHTML=legend();
   $('#d1').innerHTML='<option value="">Choose a risk area</option>'+D.subs.map(s=>`<option value="${esc(s.id)}">${esc(s.id+' '+s.name)}</option>`).join('');
   $('#d2').innerHTML='<option value="">Choose a framework</option>'+FWS.map(k=>`<option value="${k}">${esc(SH[k])}</option>`).join('');
