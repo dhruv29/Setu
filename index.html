@@ -260,7 +260,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </style>
 <section class="view band" id="v-servicenow"><div class="wrap"><div class="prose">
 <h1>Using Setu with ServiceNow</h1>
-<p class="lede">Setu is organised the way ServiceNow Integrated Risk Management and AI Control Tower organise AI risk: risks, controls, framework citations and AI systems. Here is one way to put it to work.</p>
+<p class="lede">Setu is organised the way ServiceNow Integrated Risk Management and AI Control Tower organise AI risk: risks, controls, framework citations and AI systems. Here is one way to put it to work, first as a shared library, then per AI system.</p>
 <ol class="steps">
 <li><b>Build the risk library</b><p>Create a risk statement for each risk area that applies to you, starting from the risk statement on its Setu risk summary. Keep the MIT ID, such as 2.2, in the name or a tag so reports line up with MIT's taxonomy.</p></li>
 <li><b>Create control objectives</b><p>Use the control families as groupings and the controls as control objectives, or map them to the control objectives you already have.</p></li>
@@ -277,6 +277,25 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 <tr><td>Lifecycle gate</td><td>Assessment stage for an AI system</td></tr>
 <tr><td>Owner role</td><td>Risk or control owner</td></tr>
 </tbody></table></div>
+<h2>In AI Control Tower: scope by system, report by framework</h2>
+<p>Once the risk library, control objectives and citations are in place, AI Control Tower can apply them to each AI system according to what it actually does, rather than to every system at once.</p>
+<ol class="steps">
+<li><b>Profile the AI system</b><p>Record what it is: its use case, whether it is built or bought, the data it uses, whether it acts on its own (an agent with tools) or assists a person, its deployment stage, and its risk class under the EU AI Act.</p></li>
+<li><b>Run the assessment</b><p>The answers to the intake or impact assessment decide which Setu risk areas apply. The table below shows example rules.</p></li>
+<li><b>Add or remove risks and controls</b><p>Apply the matching risk statements and their control objectives to the AI system, and leave out those that do not apply, keeping the assessment answer as the reason. When the profile changes, rerun the rules so the scope stays current.</p></li>
+<li><b>Show compliance by framework</b><p>Because each control objective is linked to citations, the compliance view for each AI system rolls up per framework: EU AI Act, NIST AI RMF, ISO/IEC 42001 and the rest. Only the controls in scope count, so the result reflects the system's real obligations instead of the whole library.</p></li>
+</ol>
+<h3 style="margin-top:28px">Example rules: assessment answer to risk areas</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>If the assessment says</th><th>Add these risk areas</th></tr></thead><tbody>
+<tr><td>It processes personal or confidential data</td><td><a href="#risk-2-1">2.1</a> Privacy, <a href="#risk-2-2">2.2</a> Security</td></tr>
+<tr><td>It makes or supports decisions about people, such as credit, insurance or hiring</td><td><a href="#risk-1-1">1.1</a> Unfair discrimination, <a href="#risk-1-3">1.3</a> Unequal performance, <a href="#risk-5-2">5.2</a> Human agency, <a href="#risk-7-4">7.4</a> Transparency</td></tr>
+<tr><td>It generates content that customers see</td><td><a href="#risk-1-2">1.2</a> Toxic content, <a href="#risk-3-1">3.1</a> False or misleading information</td></tr>
+<tr><td>Staff rely on its output to make decisions</td><td><a href="#risk-5-1">5.1</a> Overreliance, <a href="#risk-3-1">3.1</a> False or misleading information, <a href="#risk-7-3">7.3</a> Robustness</td></tr>
+<tr><td>It is an agent that can call tools or take actions</td><td><a href="#risk-7-1">7.1</a> Goals in conflict with human values, <a href="#risk-7-6">7.6</a> Multi-agent risks, <a href="#risk-2-2">2.2</a> Security</td></tr>
+<tr><td>It uses a third-party or general-purpose model</td><td><a href="#risk-7-2">7.2</a> Dangerous capabilities, <a href="#risk-6-1">6.1</a> Power centralisation</td></tr>
+<tr><td>It is exposed to external users or the internet</td><td><a href="#risk-2-2">2.2</a> Security, <a href="#risk-4-3">4.3</a> Fraud and manipulation</td></tr>
+</tbody></table></div>
+<p class="note">These rules are examples to start from. Tune them to your own assessment questions and risk appetite, and record removed risks with the answer that ruled them out so the decision can be audited.</p>
 <p class="note">Setu is not affiliated with ServiceNow. Record and module names vary by release and configuration, so check them with your platform team.</p>
 </div></div></section>
 
